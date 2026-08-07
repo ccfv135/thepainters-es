@@ -1,0 +1,19 @@
+name = "thepainters"
+pages_build_output_dir = "."
+compatibility_date = "2026-07-21"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "thepainters-db"
+database_id = "c7a9332f-e908-4828-ac87-64a07d1b285e"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "thepainters-photos"
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "44d468e110a043bab503889768a48f2c"
+
+[vars]
+CV_SERVICE_URL = "https://thepainters-cv.onrender.com"

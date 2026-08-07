@@ -1,0 +1,101 @@
+{
+  "hero": {
+    "src": "assets/img/hero.webp",
+    "title": "Cozy modern living room with stylish staircase and large windows overlooking a scenic view",
+    "creator": "nenad53",
+    "creator_url": "https://www.flickr.com/photos/202780880@N02",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/202780880@N02/54526239670",
+    "source": "flickr"
+  },
+  "gallery-1": {
+    "src": "assets/img/gallery-1.webp",
+    "title": "Maple Sonora [close up]",
+    "creator": "Mirage floors",
+    "creator_url": "https://www.flickr.com/photos/74783045@N00",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/74783045@N00/5621506169",
+    "source": "flickr"
+  },
+  "gallery-3": {
+    "src": "assets/img/gallery-3.webp",
+    "title": "(HQ) Modern Apartment in Kiev, Ukraine",
+    "creator": "Mikhail Golub",
+    "creator_url": "https://www.flickr.com/photos/99741116@N00",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/99741116@N00/11534675394",
+    "source": "flickr"
+  },
+  "gallery-2": {
+    "src": "assets/img/gallery-2.webp",
+    "title": "Andalusian Patios",
+    "creator": "Kevin Borrell Serrano",
+    "creator_url": "https://500px.com/kborrells27",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=72198019",
+    "source": "wikimedia"
+  },
+  "gallery-5": {
+    "src": "assets/img/gallery-5.webp",
+    "title": "Motor boats and traditional houses in Puerto Sóller, Mallorca, Spain",
+    "creator": "Travelbusy.com",
+    "creator_url": "https://www.flickr.com/photos/86829008@N03",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/86829008@N03/26515752726",
+    "source": "flickr"
+  },
+  "gallery-6": {
+    "src": "assets/img/gallery-6.webp",
+    "title": "Les Jardins de Bourgogne",
+    "creator": "Alexandre Prevot",
+    "creator_url": "https://www.flickr.com/photos/32569229@N06",
+    "license": "by-sa",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/32569229@N06/54052790643",
+    "source": "flickr"
+  },
+  "pillar-plazos": {
+    "src": "assets/img/pillar-plazos.webp",
+    "title": "Architectural design",
+    "creator": "Semtrio",
+    "creator_url": "https://www.flickr.com/photos/163837264@N07",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/163837264@N07/43309408064",
+    "source": "flickr"
+  },
+  "pillar-materiales": {
+    "src": "assets/img/pillar-materiales.webp",
+    "title": "Brush Color Painting Paint Artists",
+    "creator": "chimpwithcan",
+    "creator_url": "https://www.flickr.com/photos/188454520@N02",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/188454520@N02/49917797912",
+    "source": "flickr"
+  },
+  "pillar-equipo": {
+    "src": "assets/img/pillar-equipo.webp",
+    "title": "Building Painter Painting Strips",
+    "creator": "chimpwithcan",
+    "creator_url": "https://www.flickr.com/photos/188454520@N02",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "foreign_landing_url": "https://www.flickr.com/photos/188454520@N02/49905980133",
+    "source": "flickr"
+  }
+}

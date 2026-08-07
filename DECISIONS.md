@@ -1,0 +1,454 @@
+# DECISIONS — Log de decisiones técnicas autónomas
+
+## 2026-08-04 — Redirect 302 de idioma en `/`: hallazgo bloqueante no previsto en el plan
+
+**Contexto:** `SEO-MASTER-PLAN.md` da por hecho que `/` sirve la home española en
+`200` de forma directa y es la URL canónica raíz sobre la que se construye todo
+el hreflang/canonical del plan. La auditoría T-0.1 encontró que `/` en realidad
+devuelve `302` a `/en/` cuando la petición no lleva `Accept-Language` español —
+esto es la función "detección automática de idioma por dispositivo" que Christian
+pidió implementar en una sesión anterior (tarea ya completada, `tp_lang` cookie).
+
+**Por qué es una decisión humana y no una corrección técnica silenciosa:**
+Arreglar el enrutado (T-0.2/T-0.3) sin resolver esto primero significaría tocar
+la misma capa dos veces, y cualquier cambio al comportamiento del redirect
+revierte parcialmente algo que Christian pidió explícitamente antes. No se toca
+sin confirmar.
+
+**Corrección (mismo día, tras revisar `functions/_middleware.js`):** el hallazgo
+era una falsa alarma. El middleware **ya excluye user-agents de buscador** vía
+`BOT_RE` (incluye `bot|crawl|spider|slurp|...`) antes de aplicar el redirect —
+`if (BOT_RE.test(userAgent)) return next();`. Verificado con user-agents reales
+de Googlebot, Bingbot, DuckDuckBot, YandexBot y Applebot: **los cinco reciben
+`/` en `200` con el contenido español**, sin redirect. El 302 que se veía con
+`curl` sin user-agent de navegador ni de bot era simplemente el comportamiento
+correcto para un cliente no identificado (fallback a inglés), no un problema
+real de cara a los rastreadores que importan para SEO.
+
+**Decisión del usuario:** no tocar la configuración de idioma según el
+dispositivo — se mantiene el middleware tal cual está. No hace falta ningún
+cambio de código para este punto. Cerrado.
+
+## 2026-08-04 — T-0.2/T-0.8 desbloqueados con la sesión de Google de Christian
+
+Christian aportó acceso a la cuenta de Google (`infothepainters@gmail.com`) con
+Search Console ya abierto. Dos hallazgos:
+
+1. **T-0.8 ya estaba resuelto de antes.** La propiedad `sc-domain:thepainters.es`
+   (propiedad de dominio, no de prefijo de URL) está verificada y con datos reales.
+   El intento inicial de entrar por `resource_id=https://thepainters.es/` fallaba
+   porque ese formato no es el tipo de propiedad verificado — hay que entrar por
+   `sc-domain:thepainters.es`. No hacía falta ninguna acción de Christian aquí.
+
+2. **T-0.2**: se extrajo el listado completo de URLs conocidas por Google
+   (Indexación > Páginas > todas las categorías, indexadas y no indexadas) en vez
+   de solo las indexadas, porque varias URLs antiguas de WordPress (`/about`,
+   `/residential` sin barra final, `/author/...`, `/category/uncategorized`)
+   solo aparecían en las categorías "rastreada: actualmente sin indexar" y no en
+   "indexadas". Se mapeó cada una individualmente en `_redirects` según el
+   principio del plan de no usar comodines. El `403` reportado para
+   `http://www.thepainters.es/` se verificó con curl usando user-agent real de
+   Googlebot y resultó ser una lectura obsoleta de GSC: hoy responde `200` en
+   HTTPS y `301` a HTTPS en HTTP, sin problema real. No se tocó nada para ese caso.
+
+## 2026-08-04 — Fase 1: atribución Creative Commons falsa detectada y corregida
+
+Al ejecutar T-1.2 (eliminar contenido de stock) se encontró algo más grave que
+lo que describía la propia tarea: `assets/credits.json` (la base de la página
+"Créditos fotográficos" enlazada desde el footer de las 5 versiones) listaba
+9 imágenes como fotos de stock de Flickr/Wikimedia bajo licencia CC, pero
+**la comprobación visual directa de esos mismos ficheros** (`hero.webp`,
+`pillar-plazos.webp`, `pillar-materiales.webp`, `pillar-equipo.webp`) mostró
+fotos reales de ThePainters, con el logo de la empresa visible en la ropa de
+trabajo. La sustitución de fotos de stock por fotos reales (tarea ya marcada
+como completada en una sesión anterior) se hizo sobre los ficheros de imagen
+pero nunca se actualizó ni se borró `credits.json` — el resultado neto era que
+la web afirmaba públicamente una atribución Creative Commons falsa para
+fotos que en realidad son propiedad de ThePainters.
+
+Se verificó cada imagen restante antes de decidir qué borrar: las 10 imágenes
+`showcase-*.webp` de la sección "Inspiración" sí son fotos de estilo de vida
+genéricas (confirmado visualmente), y las 5 `gallery-*.webp` no estaban
+referenciadas en ningún HTML — huérfanas de una fase anterior.
+
+**Se preguntó al usuario** antes de borrar nada (no hay control de versiones
+en este proyecto, así que un borrado no tiene red de seguridad). Christian
+confirmó borrado directo. Se eliminaron: `creditos.html` (5 idiomas),
+`assets/credits.json`, `lib/credits-render.js`, y las 17 imágenes de stock/
+huérfanas sin uso. Se limpiaron también las entradas correspondientes de
+`sitemap.xml`.
+
+## 2026-08-04 — Migración a multipágina (T-2.1/2.2) desbloqueada sin esperar la decisión de idiomas
+
+El plan gateaba T-2.1/T-2.2/T-2.3 (migración a multipágina) tras la
+`[DECISIÓN HUMANA]` sobre añadir noruego/neerlandés y retirar francés
+(`PENDIENTE-CHRISTIAN.md` #11). El usuario indicó explícitamente: *"el tema de
+la traducción a otros idiomas lo resolvemos al final"* — es decir, la decisión
+sigue pendiente pero no debe bloquear el resto del trabajo.
+
+Dado el tamaño real de la tarea completa (~30 URLs en español, equivalentes en
+inglés, subconjunto reducido para FR/DE/SV — semanas en el plan original), se
+entró en modo de planificación explícito (`EnterPlanMode`) antes de generar
+contenido, para acordar con el usuario un alcance concreto de esta pasada en
+vez de intentarlo todo de golpe. Plan aprobado: **Fase 2.1 — solo español**,
+priorizando las páginas P0 del propio plan (huecos de mercado: quitar gotelé,
+comunidades de vecinos, precios; zonas con más obra documentada) más las
+páginas de coste bajo y contenido ya maduro (hubs, páginas de proyecto con
+fotos reales). Inglés y el subconjunto FR/DE/SV quedan para una pasada
+posterior, mismo patrón que se siguió con el simulador de color y el
+presupuestador (verificar en español primero).
+
+Todo el contenido de las 22 páginas nuevas se escribió grounded en hechos
+verificables: geografía y clima real de cada zona (salitre costero, tipo de
+vivienda predominante — información pública, no afirmaciones de la empresa),
+proceso de cada servicio (sin inventar cifras de ThePainters), y las
+descripciones de proyecto se basan en lo que las fotos ya muestran (mismo
+texto que sustituye los `[Descripción pendiente]` de la home). Cero
+`{{DATO_PENDIENTE}}` renderizado en HTML público — auditado antes de
+desplegar.
+
+**Hallazgo adicional durante la limpieza de T-1.4**: `lib/manifest.js`
+contenía un bloque de datos (`testimonials`, `gallery`, `services`, `pillars`,
+`projectTypes`) completamente sin usar por ningún script del sitio — verificado
+con `grep` que solo `contact` se consume realmente (por `contact-map.js`). Ese
+bloque muerto incluía los mismos testimonios fabricados ya eliminados del HTML
+en la Fase 1. Se recortó `manifest.js` a solo `contact`, coherente con la
+misma limpieza ya hecha en el HTML.
+
+## 2026-08-04 — Fase 3: contenido delgado detectado y corregido con un checker propio
+
+Al construir `tools/check-thin-content.mjs` (T-3.2) y auditar las 9 páginas de
+servicio/zona creadas en Fase 2.1, el resultado inicial fue **0/9 páginas
+cumplían** las reglas mínimas del plan (≥500 palabras únicas, ≥4 FAQ propias,
+≥3 enlaces internos contextuales, ≥1 imagen propia). Ningún dato inventado —
+simplemente contenido más corto y con menos FAQ/imágenes de lo que exige el
+propio plan para no considerarse "contenido delgado".
+
+Se amplió cada página con datos específicos verificables (T-3.3: tipología de
+vivienda, distancia al mar, perfil de residente, época recomendada para
+exteriores — información geográfica/climática pública, nunca cifras de la
+empresa) y FAQ propias no compartidas entre páginas. Para las imágenes, se
+usaron fotos reales de los 6 proyectos documentados donde la relación es
+honesta (ej. la foto de Punta Prima en la página de zona de Punta Prima). Para
+`/servicios/quitar-gotele-alisado-paredes/` y `/servicios/pintura-comunidades-vecinos/`,
+donde ningún proyecto documentado coincide exactamente con el servicio, se
+usó una foto real de un trabajo relacionado (interior terminado / fachada
+terminada) con un pie de foto que describe lo que la imagen realmente muestra,
+sin afirmar que documenta ese servicio específico.
+
+**No se adoptó el modelo de contenido JSON + plantillas de T-3.1** ("nunca
+HTML a mano"). Justificación: este proyecto no tiene build ni CI, y Fase 2.1
+ya se construyó siguiendo el patrón HTML autocontenido que usa todo el resto
+del sitio. Introducir un pipeline de plantillas ahora sería un cambio de
+arquitectura sin beneficiario (no hay ninguna herramienta que lo consuma).
+Se mantiene en su lugar el patrón ya usado en Fase 2.1: un script Node ad-hoc
+que ensambla el HTML final a partir de datos — mismo objetivo de consistencia
+que T-3.1, sin la capa adicional.
+
+Resultado final verificado con el propio checker: **9/9 páginas cumplen** las
+4 reglas mínimas. Desplegado y confirmado en producción.
+
+## 2026-08-04 — Bloque C y D (7 páginas nuevas), mismo patrón de auditoría
+
+El usuario pidió continuar con zonas/servicios y terminar las fases de
+contenido en español antes de traducir. Se construyeron las 7 páginas
+restantes de prioridad P1 del propio plan: `/servicios/impermeabilizacion-terrazas/`
+(Bloque C) y las 6 zonas de Bloque D (Villamartín, Cabo Roig, Dehesa de
+Campoamor, La Mata, Guardamar del Segura, Rojales/Ciudad Quesada).
+
+Mismo proceso que en la ronda anterior: generar contenido, pasar
+`tools/check-thin-content.mjs`, y ampliar hasta que las 7 páginas nuevas
+cumplieran las 4 reglas mínimas (0/7 al principio, 7/7 al final). Villamartín
+tenía una obra real documentada que usar como imagen (`pintura-exterior-villa-martin`);
+para las otras 5 zonas, sin proyecto real que coincida geográficamente, se
+usaron fotos reales de ThePainters de carácter genérico (los pilares
+"Materiales de primera calidad", "Plazos garantizados", "Equipo profesional
+propio", "Limpieza extrema") con pies de foto que no afirman que la foto sea
+de esa zona concreta — mismo criterio de honestidad que en la ronda anterior.
+
+Actualizados los hubs `/servicios/` y `/zonas/` con enlaces a las 7 páginas
+nuevas, y `sitemap.xml` con las URLs correspondientes. Verificado en
+producción tras el despliegue.
+
+## 2026-08-04 — Bloque F (8 páginas), cierre de la producción de páginas de Fase 3
+
+Última tanda de contenido en español: 3 servicios P2 (estucos y pintura
+decorativa, papel pintado, lacado de carpintería) y 5 zonas P2 (Los Balcones,
+Los Altos, La Florida, San Miguel de Salinas, Pilar de la Horadada). Mismo
+proceso de las dos rondas anteriores: generar, auditar con
+`tools/check-thin-content.mjs` (0/8 al principio), y ampliar hasta 8/8.
+
+Para las zonas sin proyecto real documentado en esa ubicación exacta, se
+reutilizaron fotos genéricas reales de ThePainters (los pilares de la home)
+con pies de foto honestos, salvo Pilar de la Horadada, donde se usó la foto
+real de la obra de Orihuela Costa con un pie de foto que la sitúa
+correctamente como "en la costa de la Vega Baja", no como una obra específica
+de ese municipio.
+
+Con esta tanda, la producción de páginas de zona/servicio de Fase 3 queda
+completa en español: 37 páginas nuevas en total entre Fase 2.1 y Fase 3
+(Bloques A, B, C, D y F), las 24 páginas de servicio/zona con FAQ, imagen
+propia y ≥500 palabras verificadas por el checker. Quedan fuera de esta
+producción, por diseño del propio plan: `/sobre-nosotros/` (bloqueada por
+datos reales pendientes), la tabla de precios real (bloqueada por rangos
+reales pendientes de Christian), y el calendario de blog (bloque de trabajo
+propio, no iniciado). Siguiente paso acordado con el usuario: traducir estas
+37 páginas a EN/FR/DE/SV.
+
+## 2026-08-04 — Calendario de blog (T-3.32): bilingüe por diseño, no por traducción
+
+El usuario pidió abordar el blog antes de traducir el resto del sitio. Esto
+podría parecer contradictorio con la decisión anterior de posponer la
+traducción — pero no lo es: el propio calendario editorial del plan (T-3.32)
+está diseñado para alternar ES y EN desde el origen, con **artículos distintos
+en cada idioma**, no la misma pieza traducida dos veces. Escribir los 6
+artículos en inglés del calendario no es "traducir Fase 2.1", es simplemente
+ejecutar el plan tal como está escrito.
+
+Se construyeron los 12 artículos exactamente como los define el plan (mismos
+títulos y ángulos), cada uno en `/blog/<slug>/` (ES) o `/en/blog/<slug>/`
+(EN), con su propio hub por idioma. Como los artículos en inglés no tienen
+equivalente en español (son piezas originales, no traducciones), no llevan
+hreflang cruzado — cada uno se autorreferencia, igual que el resto de páginas
+nuevas de esta sesión sin versión en otro idioma todavía.
+
+Al construir la plantilla en inglés se creó por primera vez una plantilla de
+página completa en ese idioma (nav, footer, formulario, chat) — reutilizando
+literalmente las cadenas de texto ya existentes en `en/index.html`, no
+inventando nuevas traducciones. Esto no es un adelanto de la traducción
+general pendiente: sigue sin existir `/en/servicios/`, `/en/zonas/`, etc.
+
+Se añadió un enlace "Blog" a la nav y al footer de la home en ES y EN, la
+única página donde se tocó el nav global — no se ha retocado la nav de las
+37 páginas de Fase 2.1/3 para mantener el alcance acotado.
+
+## 2026-08-04 — Traducción completa a 6 idiomas (incluye ruso y ucraniano nuevos)
+
+El usuario decidió: traducción **completa** (no el subconjunto reducido que
+sugería el plan original para FR/DE/SV) de las 37 páginas de Fase 2.1/3 a
+inglés, francés, alemán y sueco, **más añadir ruso y ucraniano como idiomas
+completamente nuevos** — resolviendo así `PENDIENTE-CHRISTIAN.md` #11 en un
+sentido distinto al que sugería el plan (que proponía noruego/neerlandés).
+Pidió expresamente que se ejecutara "en segundo plano".
+
+Dado el volumen (37 páginas × 6 idiomas, más home+legales completos para
+ruso y ucraniano al no existir nada en esos idiomas — unas 260 páginas en
+total), se creó `TRANSLATION-BRIEF.md` como guía compartida y se lanzaron
+**6 agentes en paralelo**, uno por idioma, cada uno con la regla explícita de
+**aislamiento**: solo crear ficheros nuevos bajo su propio prefijo de
+idioma, nunca editar nada existente (ni las páginas en español, ni
+`sitemap.xml`, ni los `index.html` de otros idiomas) y nunca desplegar —
+para evitar conflictos de escritura simultánea y despliegues en carrera
+entre agentes. Cada agente debe entregar un `TRANSLATION-MAP-<idioma>.md`
+con el mapeo ruta-ES → ruta-traducida, que se usará en una pasada de
+consolidación final (hecha por Claude, no por los agentes) para construir el
+hreflang recíproco entre los 7 idiomas, el `sitemap.xml` definitivo, y —en
+el caso de ruso/ucraniano— añadir la entrada correspondiente al selector de
+idioma de las páginas ya existentes.
+
+Slugs de inglés fijados según la tabla ya definida en el plan SEO original
+(`/en/services/...`, `/en/areas/<zona>-painters/`, etc.); para
+francés/alemán/sueco/ruso/ucraniano, cada agente elige slugs naturales en su
+propio idioma siguiendo el mismo patrón, no una traducción literal palabra
+por palabra de las rutas en español.
+
+Estado en el momento de escribir esto: los 6 agentes están en marcha, sin
+resultados todavía. Pendiente de consolidación cuando informen.
+
+## 2026-08-04 — Orden de ejecución seguido
+
+Se sigue el orden de arranque de la sección 11 del plan tal cual está escrito,
+empezando por T-0.1 (hecho). El resto de Fase 0 avanza en paralelo por las tareas
+no bloqueadas (T-0.4, T-0.6, T-0.9) mientras se espera la decisión anterior.
+
+## 2026-08-05 — Consolidación final de la traducción a 6 idiomas + arreglo del selector móvil
+
+El usuario reportó no ver ruso/ucraniano en producción — correcto, porque la
+pasada de consolidación prometida (hreflang recíproco, `sitemap.xml`
+definitivo, entradas RU/UK en el selector de idioma) nunca se había ejecutado
+ni desplegado; el trabajo de los 6 agentes solo existía en local.
+
+Antes de consolidar se corrigieron 6 páginas de zona en ucraniano que no
+llegaban al mínimo de 500 palabras de T-3.2 (villamartin, los-balcones,
+los-altos, la-florida, pilar-de-la-horadada, san-miguel-de-salinas) con
+contenido real adicional (clima/salitre/tipo de fachada), sin inventar datos
+de empresa. UK quedó en 24/24.
+
+Se construyó un script de consolidación (`scratch-consolidate.mjs`, borrado
+tras usarse) que, para cada una de las 37 páginas de Fase 2.1/3 más home y
+las 3 legales, comprueba en qué idiomas existe físicamente el fichero y solo
+entonces escribe el bloque `hreflang` recíproco — así las páginas de francés
+que aún faltan (proyectos salvo Punta Prima, y las 4 herramientas) se quedan
+fuera del hreflang sin romper nada, en vez de enlazar a URLs inexistentes.
+
+**Política de `x-default` aplicada de forma consistente:** igual que T-2.4
+decidió para home+legales (inglés, no español), las 37 páginas nuevas usan
+el mismo criterio — `x-default` apunta a la versión inglesa cuando existe.
+(Nota: la primera ejecución del script tenía un bug que procesaba home+legal
+dos veces y revertía su `x-default` a español; se detectó por comparación
+antes de desplegar, se restauró desde backup y se corrigió el script.)
+
+**Selector de idioma:** se añadieron las entradas "Русский"/"Українська" al
+`.lang-menu` en los 29 ficheros que lo llevan (404, home y las 3 legales ×
+7 idiomas), y se completó el `.lang-menu` de `ru/index.html`/`uk/index.html`
+(que solo se referenciaban a sí mismos) con el set completo de 7 idiomas.
+
+**Los dos bugs reales que los agentes de traducción habían detectado
+independientemente** (ver entrada anterior) se corrigieron: el
+`aria-current="page"` mal colocado en la nav de `precios-pintura/` (estaba en
+"Presupuesto Online" en vez de no llevarlo), y el texto desactualizado
+"Cuatro especialidades" del hub de servicios — corregido a "ocho" en ES, y
+se encontró que el mismo texto obsoleto se había traducido literalmente a
+EN/FR/DE ("Four/Quatre/Vier"); SV y UK ya lo tenían bien. RU decía "Четыре"
+y se corrigió a "Восемь".
+
+**Corrección de alcance sobre hreflang de blog:** el plan original de
+consolidación asumía que se podía enlazar cada artículo ES con su
+"equivalente" EN, pero el propio blog está diseñado (ver entrada del
+2026-08-04) para que los artículos sean piezas originales distintas por
+idioma, no traducciones — enlazarlos por hreflang habría sido incorrecto
+(hreflang solo vale para el mismo contenido en otro idioma). Se corrigió
+para enlazar únicamente los dos hubs (`/blog/` ↔ `/en/blog/`, que sí son la
+misma página) y dejar cada artículo autorreferenciado.
+
+**Idiomas incompletos:** francés se quedó a mitad (servicios y zonas
+completos —25 páginas—, pero solo 1 de 6 proyectos y ninguna de las 4
+páginas herramienta) tras agotar su límite de sesión; no se ha reintentado
+todavía. El hreflang y el sitemap ya están preparados para absorber esas
+páginas sin más cambios el día que se completen — solo hace falta que
+existan los ficheros.
+
+Desplegado a producción (`wrangler pages deploy`, 414 ficheros, hash
+`a4f45c3d`); verificado en vivo: hreflang de 7 idiomas en páginas de
+servicio, `sitemap.xml` con 292 URLs, selector de idioma con las 7 entradas
+en home (ES/EN/FR/DE/SV/RU/UK), páginas RU/UK devolviendo 200.
+
+## 2026-08-05 — Francés completado (5 proyectos + 4 herramientas) y segunda consolidación
+
+El usuario pidió terminar el trabajo pendiente ("hazlo todo"). Se lanzó un
+agente en segundo plano con los slugs exactos ya referenciados como enlaces
+rotos desde las páginas francesas ya en producción (`fr/services/`,
+`fr/zones/`, `fr/projets/index.html` ya apuntaban a `/fr/tarifs-peinture/`,
+`/fr/simulateur-de-couleur/`, `/fr/devis-en-ligne/` y a los 5 slugs de
+proyecto), para no reinventar nomenclatura a mitad de sitio.
+
+Las 4 páginas "herramienta" (`tarifs-peinture`, `contact`,
+`simulateur-de-couleur`, `devis-en-ligne`) se construyeron copiando la
+estructura/funcionalidad exacta del original en español (mismos `id`,
+`name`, `data-*`, rutas de script y endpoints de formulario — solo se
+tradujo el texto visible), verificado tras el hecho comparando
+atributos con `diff` contra el español: sin diferencias. Los 5 proyectos
+reutilizan el mismo patrón que la página de Punta Prima ya existente, con
+el número real de fotos de cada obra (La Zenia 6, Villamartín 14, La
+Veleta 12, Orihuela Costa 6, Torrevieja-Carrefour 14).
+
+Se repitió la pasada de consolidación (hreflang recíproco + `sitemap.xml`)
+ya con el francés completo — ahora las 9 páginas nuevas entran en el
+hreflang de los 7 idiomas allá donde el resto de idiomas ya las tenían
+construidas. `sitemap.xml` pasó de 292 a 301 URLs. Desplegado y verificado
+en producción (hash `6a595cc8`): las 9 páginas devuelven 200, el hreflang
+recíproco de 7 idiomas aparece en `fr/devis-en-ligne/`, y los 280 bloques
+JSON-LD del sitio siguen siendo JSON válido.
+
+Con esto, la traducción completa a los 6 idiomas (EN/FR/DE/SV/RU/UK) queda
+terminada — ya no hay páginas pendientes de ningún idioma.
+
+## 2026-08-05 — Unificación del menú (móvil y escritorio) en todo el sitio
+
+El usuario reportó que el menú no mostraba todos los accesos (ej. "Zonas" no
+aparecía en la home) y pidió reorganizarlo para que todo estuviera siempre
+visible. Al auditar se encontraron **tres patrones de nav distintos** según
+el tipo de página: home (anclas a secciones propias, sin Zonas ni Precios),
+páginas legales/404 (solo Servicios/Proyectos, con anclas a la home) y las
+37 páginas de Fase 2.1/3 (Servicios/Zonas/Proyectos/Presupuesto Online por
+URL real, sin Precios, sin Blog, sin selector de idioma).
+
+Se unificó en un único nav de 7 accesos (Servicios, Zonas, Proyectos,
+Precios, Simulador, Presupuesto Online, Blog cuando el idioma lo tiene: solo
+ES/EN) aplicado literalmente a las ~302 páginas del sitio (home × 7, legales
+× 21, 404, las 37 páginas × 7 idiomas, y el blog ES/EN). Verificado en
+navegador a 1200px (el ancho más ajustado antes de pasar a móvil) que cabe
+sin desbordar incluso en alemán, que tiene la etiqueta más larga
+("Online-Kostenvoranschlag").
+
+**Mejora añadida más allá de lo pedido:** se aprovechó para dar selector de
+idioma también a las 259 páginas internas que nunca lo habían tenido (antes
+solo estaba en home/legales), construido a partir del propio bloque
+`hreflang` de cada página — así el selector enlaza a la página equivalente
+exacta en cada idioma (p. ej. desde `/zonas/torrevieja/` cambiar a alemán
+lleva a `/de/gebiete/maler-torrevieja/`, no a la home alemana), mejor que el
+comportamiento previo del selector en home/legales que solo enlazaba a las
+portadas. El menú móvil (hamburguesa) hereda el mismo `<nav>`, así que el
+arreglo cubre ambos automáticamente sin tocar CSS/JS aparte de lo ya
+construido para el selector móvil.
+
+Efecto colateral positivo detectado y corregido: el mismo bug de
+`aria-current` mal colocado en `precios-pintura` (ya corregido en español)
+existía también en inglés y ruso — al reconstruir el nav de forma
+programática (comparando la URL de cada página contra sus propios enlaces)
+en vez de copiar y pegar, el bug desaparece estructuralmente en las ~300
+páginas, no solo se parchea donde se detectó.
+
+Se dejó fuera de esta pasada (no pedido, riesgo/beneficio menor): el pie de
+página ("Navegación") sigue con enlaces antiguos por ancla y sin
+Zonas/Precios — sería una mejora natural de seguir puliendo el sitio.
+
+Desplegado y verificado en producción (hash `91c8f49c`, 302 ficheros): nav
+completo confirmado en ES/EN/DE/UK, selector de idioma page-aware
+confirmado funcionando en una página de zona y en una página legal.
+
+## 2026-08-07 — Auditoría SEO profesional, Search Console, Google Business Profile y Fase 1
+
+El usuario pidió una auditoría profesional de marketing/SEO con estudio de
+palabras clave y comparativa de competencia, y autorizó explícitamente
+revisar y modificar Google Search Console y Google Business Profile
+("dejo abierto... para que también los revises y los modifiques si es el
+caso"). Se entregaron dos informes en artefacto: auditoría técnica y
+estrategia/plan de ejecución (con estudio de 5 competidores reales:
+CostaPintura, Playa Flamenca Painting, Pintores Vega Baja, Edu Pinturas,
+directorios agregadores).
+
+**Hallazgo importante que corrige el informe anterior**: se afirmó "0
+reseñas" para ThePainters en la comparativa de competencia — era falso, no
+se había comprobado Google Business Profile directamente. Al revisarlo se
+encontró un perfil de empresa **ya existente y verificado**, con **10
+reseñas reales de 5 estrellas** (las más recientes de hace 1-2 días),
+NAP consistente en dirección con la web, pero **el teléfono del perfil de
+Google (604 42 82 93) no coincide con el de la web (623 043 921)** —
+queda pendiente que Christian confirme cuál es el número correcto antes
+de unificarlo. El perfil tiene además varios campos sin rellenar
+(categorías secundarias, lista de servicios estructurada, atributos de
+accesibilidad/aparcamiento/clientela) — no se editaron por prudencia, al
+requerir datos reales del negocio que solo Christian puede confirmar.
+
+**Search Console**: se encontró que el `sitemap.xml` nunca se había
+enviado a la propiedad (0 sitemaps registrados) pese a llevar tiempo
+publicado — explica en gran parte el rastreo tan lento (9 páginas
+indexadas / 9 no indexadas de un total de ~300). Se envió el sitemap y se
+solicitó indexación manual para 6 URLs prioritarias: `/servicios/`,
+`/zonas/`, `/precios-pintura/`, `/zonas/torrevieja/`,
+`/zonas/orihuela-costa/` y `/servicios/quitar-gotele-alisado-paredes/`.
+Se validó además la corrección de un falso-positivo de error 403 en
+`http://www.thepainters.es/` ya documentado como resuelto en T-0.2.
+
+**Fase 1 de la estrategia, ejecutada la misma sesión:**
+- H1 duplicado corregido en el hub de Servicios (7 idiomas) — la sección
+  "Dónde trabajamos" pasa de `<h1>` a `<h2>`.
+- 46 títulos que superaban 70 caracteres, acortados (principalmente
+  quitando la coletilla repetida "y Orihuela Costa" cuando ya aparece
+  "Torrevieja", y recortando titulares de blog demasiado largos).
+- 22 meta descriptions fuera de 70-160 caracteres, ajustadas.
+- Versión de caché de `main.js`/`styles.css` unificada en las 302 páginas
+  (antes 72 en una versión, 230 en otra).
+- `/precios-pintura/` ampliado (523 → 741 palabras) con una sección de
+  "referencia de mercado" citando rangos reales de Habitissimo/Cronoshare
+  (interior 4-9€/m², fachada 10-35€/m², gotelé 5-25€/m²) — explícitamente
+  marcado como no siendo la tarifa propia de ThePainters, más una FAQ y
+  entrada JSON-LD a juego.
+- Añadido el factor "andamio" (coste, quién lo incluye en el presupuesto)
+  a `/servicios/pintura-comunidades-vecinos/`, con su FAQ correspondiente.
+
+Verificado: 280/280 bloques JSON-LD válidos, 24/24 páginas de
+servicio/zona por idioma siguen cumpliendo T-3.2, 0 títulos y 0
+descripciones fuera de rango. Desplegado y verificado en producción
+(hash `898830fd`).

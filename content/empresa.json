@@ -1,0 +1,19 @@
+{
+  "razonSocial": "{{DATO_PENDIENTE:razón social}}",
+  "cif": "{{DATO_PENDIENTE:CIF}}",
+  "direccion": "C. Nicolás de Bussi, 63",
+  "cp": "03189",
+  "localidad": "Orihuela",
+  "provincia": "Alicante",
+  "pais": "ES",
+  "telefono": "+34623043921",
+  "whatsapp": "+34623043921",
+  "email": "{{DATO_PENDIENTE:email}}",
+  "anosExperiencia": "{{DATO_PENDIENTE:años reales — la web antigua decía 10, la nueva 18}}",
+  "proyectosEntregados": "{{DATO_PENDIENTE:cifra defendible}}",
+  "seguroRC": "{{DATO_PENDIENTE:aseguradora y capital}}",
+  "garantiaAnos": "{{DATO_PENDIENTE:años de garantía por escrito}}",
+  "idiomasEquipo": ["es", "en"],
+  "horario": "{{DATO_PENDIENTE:horario}}",
+  "geo": { "lat": null, "lng": null }
+}

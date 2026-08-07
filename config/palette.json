@@ -1,0 +1,288 @@
+{
+  "version": "2026-07",
+  "colors": [
+    {
+      "id": "properla-blanco-roto",
+      "brand": "ProPerla",
+      "name": "Blanco Roto",
+      "code": "PP-101",
+      "hex": "#F7F5F0",
+      "lab": [
+        96.6,
+        -0.2,
+        2.6
+      ],
+      "family": "blancos",
+      "finishes": [
+        "mate",
+        "satinado"
+      ],
+      "surfaces": [
+        "interior_wall",
+        "facade"
+      ]
+    },
+    {
+      "id": "bruguer-beige-arena",
+      "brand": "Bruguer",
+      "name": "Beige Arena",
+      "code": "BG-214",
+      "hex": "#E8DFC8",
+      "lab": [
+        89,
+        -0.7,
+        12.4
+      ],
+      "family": "neutros",
+      "finishes": [
+        "mate",
+        "satinado"
+      ],
+      "surfaces": [
+        "interior_wall",
+        "facade"
+      ]
+    },
+    {
+      "id": "jotun-gris-perla",
+      "brand": "Jotun",
+      "name": "Gris Perla",
+      "code": "JT-330",
+      "hex": "#D8D5CE",
+      "lab": [
+        85.3,
+        -0.2,
+        3.8
+      ],
+      "family": "neutros",
+      "finishes": [
+        "mate",
+        "satinado"
+      ],
+      "surfaces": [
+        "interior_wall"
+      ]
+    },
+    {
+      "id": "titanlux-terracota",
+      "brand": "Titanlux",
+      "name": "Terracota",
+      "code": "TL-540",
+      "hex": "#C77B58",
+      "lab": [
+        59,
+        26.1,
+        31.5
+      ],
+      "family": "tierras",
+      "finishes": [
+        "mate"
+      ],
+      "surfaces": [
+        "facade"
+      ]
+    },
+    {
+      "id": "valentine-ocre-suave",
+      "brand": "Valentine",
+      "name": "Ocre Suave",
+      "code": "VL-118",
+      "hex": "#D4B483",
+      "lab": [
+        75,
+        4.7,
+        29.3
+      ],
+      "family": "tierras",
+      "finishes": [
+        "mate",
+        "satinado"
+      ],
+      "surfaces": [
+        "interior_wall",
+        "facade"
+      ]
+    },
+    {
+      "id": "bruguer-marron-tostado",
+      "brand": "Bruguer",
+      "name": "Marrón Tostado",
+      "code": "BG-670",
+      "hex": "#8B6349",
+      "lab": [
+        45.5,
+        12.8,
+        21.2
+      ],
+      "family": "tierras",
+      "finishes": [
+        "mate"
+      ],
+      "surfaces": [
+        "interior_wall"
+      ]
+    },
+    {
+      "id": "jotun-verde-oliva",
+      "brand": "Jotun",
+      "name": "Verde Oliva",
+      "code": "JT-455",
+      "hex": "#6B7A4F",
+      "lab": [
+        49,
+        -13.5,
+        21.8
+      ],
+      "family": "verdes",
+      "finishes": [
+        "mate",
+        "satinado"
+      ],
+      "surfaces": [
+        "interior_wall"
+      ]
+    },
+    {
+      "id": "properla-verde-salvia",
+      "brand": "ProPerla",
+      "name": "Verde Salvia",
+      "code": "PP-388",
+      "hex": "#9CAF88",
+      "lab": [
+        69.1,
+        -13.7,
+        17.9
+      ],
+      "family": "verdes",
+      "finishes": [
+        "mate",
+        "satinado"
+      ],
+      "surfaces": [
+        "interior_wall"
+      ]
+    },
+    {
+      "id": "valentine-verde-botella",
+      "brand": "Valentine",
+      "name": "Verde Botella",
+      "code": "VL-502",
+      "hex": "#2F4B3C",
+      "lab": [
+        29.3,
+        -14.4,
+        5.6
+      ],
+      "family": "verdes",
+      "finishes": [
+        "mate",
+        "satinado"
+      ],
+      "surfaces": [
+        "interior_wall"
+      ]
+    },
+    {
+      "id": "titanlux-azul-marino",
+      "brand": "Titanlux",
+      "name": "Azul Marino",
+      "code": "TL-610",
+      "hex": "#2C3E50",
+      "lab": [
+        25.4,
+        -1.7,
+        -13.2
+      ],
+      "family": "azules",
+      "finishes": [
+        "mate",
+        "satinado"
+      ],
+      "surfaces": [
+        "interior_wall"
+      ]
+    },
+    {
+      "id": "jotun-azul-grisaceo",
+      "brand": "Jotun",
+      "name": "Azul Grisáceo",
+      "code": "JT-275",
+      "hex": "#6E8898",
+      "lab": [
+        55.3,
+        -5.4,
+        -11.6
+      ],
+      "family": "azules",
+      "finishes": [
+        "mate",
+        "satinado"
+      ],
+      "surfaces": [
+        "interior_wall",
+        "facade"
+      ]
+    },
+    {
+      "id": "bruguer-azul-cielo",
+      "brand": "Bruguer",
+      "name": "Azul Cielo",
+      "code": "BG-190",
+      "hex": "#A9C6D8",
+      "lab": [
+        78.3,
+        -5.8,
+        -12.2
+      ],
+      "family": "azules",
+      "finishes": [
+        "mate"
+      ],
+      "surfaces": [
+        "facade"
+      ]
+    },
+    {
+      "id": "properla-blanco-nieve",
+      "brand": "ProPerla",
+      "name": "Blanco Nieve",
+      "code": "PP-100",
+      "hex": "#FAFAF8",
+      "lab": [
+        98.2,
+        -0.3,
+        1
+      ],
+      "family": "blancos",
+      "finishes": [
+        "mate",
+        "satinado"
+      ],
+      "surfaces": [
+        "interior_wall",
+        "facade"
+      ]
+    },
+    {
+      "id": "valentine-blanco-hueso",
+      "brand": "Valentine",
+      "name": "Blanco Hueso",
+      "code": "VL-105",
+      "hex": "#F2EEE4",
+      "lab": [
+        94.2,
+        -0.4,
+        5.3
+      ],
+      "family": "blancos",
+      "finishes": [
+        "mate",
+        "satinado"
+      ],
+      "surfaces": [
+        "interior_wall",
+        "facade"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Redirecciones 301 de URLs antiguas (WordPress) detectadas en Google Search Console
+# (Indexación > Páginas, T-0.2 del SEO-MASTER-PLAN). Mapeo individual, sin comodines,
+# porque cada URL antigua tiene un destino concreto identificable en el sitio nuevo.
+
+# Páginas de servicio antiguas -> sección de servicios
+/commercial/    /#servicios    301
+/commercial     /#servicios    301
+/residential/   /#servicios    301
+/residential    /#servicios    301
+
+# Página de contacto antigua -> sección de contacto
+/contact/       /#contacto     301
+/contact        /#contacto     301
+
+# "About" antiguo -> no existe página equivalente, se manda a inicio
+/about/         /              301
+/about          /              301
+
+# Artefactos de WordPress sin contenido equivalente -> inicio
+/author/ccfv135gmail-com/   /   301
+/category/uncategorized     /   301
+/search/7D                  /   301

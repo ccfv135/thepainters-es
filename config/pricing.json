@@ -1,0 +1,22 @@
+{
+  "version": "2026-07-27",
+  "currency": "EUR",
+  "base_rates_m2": {
+    "interior_wall": { "min": 6.5, "max": 9.0 },
+    "facade": { "min": 11.0, "max": 16.0 },
+    "decorative": { "min": 28.0, "max": 60.0 }
+  },
+  "condition_multiplier": { "excelente": 1.0, "bueno": 1.08, "regular": 1.25, "malo": 1.5 },
+  "prep_add_m2": { "alisado": 7.0, "sellado": 2.5, "imprimacion": 2.0, "reparacion_puntual": 4.0, "lijado": 3.5, "tratamiento_humedad": 9.0 },
+  "access_multiplier": { "baja": 1.0, "media": 1.15, "alta": 1.35 },
+  "occupied_home_multiplier": 1.1,
+  "minimum_job": 450,
+  "travel_by_postcode": {
+    "03180": 0, "03181": 0, "03182": 0, "03183": 0, "03184": 0, "03185": 0,
+    "03186": 0, "03187": 0, "03188": 0, "03189": 0, "03190": 0, "03170": 0,
+    "default": 90
+  },
+  "range_spread": 0.15,
+  "vat_rate": 0.21,
+  "_nota": "Valores de partida tomados de la spec, sin datos reales de la empresa todavía. Editar aquí cuando Christian aporte precios reales — no tocar el código para eso."
+}

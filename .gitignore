@@ -1,0 +1,12 @@
+# Cloudflare Wrangler local dev state (Miniflare cache, D1/KV/R2 simulators)
+.wrangler/
+
+# Dependencies (installed locally, not part of the source)
+node_modules/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+
+# Old local backups (kept outside the repo, not part of the site)
+_backups/
