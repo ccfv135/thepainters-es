@@ -515,3 +515,20 @@ Añadidas al hub `/blog/` y a `sitemap.xml` (304 URLs totales). Verificado:
 0 enlaces rotos de 12.551, 283/283 bloques JSON-LD válidos. Desplegado
 (hash `224fe0e0`) y solicitada indexación manual de los 3 artículos en
 Search Console.
+
+**Corrección sobre el hallazgo del `www` duplicado**: el usuario abrió el
+acceso a Cloudflare en otra ventana del navegador y, al volver a mirar,
+`thepainters.es` **sí aparece como zona completa** en la cuenta `ccfv135`
+(junto a `builders-sa.com` y `futuresynap.com`) — la comprobación anterior
+de esta misma sesión fue incompleta (se quedó en la vista de cuenta antes
+de que cargara la lista de dominios). Con la zona real localizada, se creó
+una Redirect Rule desde la plantilla oficial "Redirect from WWW to root"
+(patrón `https://www.*` → `https://${1}`, 301, con "Preserve query string"
+activado). Cloudflare avisó de que el registro DNS de `www` podría no
+estar proxied — se comprobó en DNS > Records que tanto `thepainters.es`
+como `www.thepainters.es` son CNAME a `thepainters.pages.dev` con estado
+"Proxied", así que el aviso era una precaución genérica y se desplegó sin
+crear ningún registro DNS nuevo (habría sido un duplicado). Verificado en
+producción: `www.thepainters.es/cualquier-ruta/` → 301 →
+`thepainters.es/cualquier-ruta/`, con querystring preservado y el dominio
+principal sin cambios.
