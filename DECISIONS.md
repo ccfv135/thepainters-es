@@ -452,3 +452,66 @@ Verificado: 280/280 bloques JSON-LD válidos, 24/24 páginas de
 servicio/zona por idioma siguen cumpliendo T-3.2, 0 títulos y 0
 descripciones fuera de rango. Desplegado y verificado en producción
 (hash `898830fd`).
+
+## 2026-08-20 — Revisión de Search Console, hallazgo de www duplicado, y 3 artículos de blog nuevos
+
+El usuario pidió una auditoría centrada en SEO, revisar las métricas reales
+en Search Console (dejó la sesión abierta en su navegador — cuenta
+`infothepainters@gmail.com`, distinta de la cuenta principal `ccfv135`) y
+publicar 3 entradas de blog para posicionamiento orgánico.
+
+**Progreso de indexación confirmado con datos reales de Search Console**:
+de 9 páginas indexadas / 9 sin indexar (última medición, antes de que se
+enviara el sitemap) a **283 indexadas / 274 sin indexar** de un total de
+~300. 42 clics totales (antes 29), 2.180 impresiones en 3 meses, posición
+media 28,6 (todavía lejos de primera página, esperable dado lo reciente del
+contenido). El error 403 de `www.thepainters.es` que se pidió revalidar
+aparece ahora como "Correcto" — confirmado resuelto.
+
+**Hallazgo técnico nuevo: `www.thepainters.es` no redirige a la versión
+sin `www`** — ambos dominios están añadidos como Custom Domains separados
+en el mismo proyecto de Cloudflare Pages, y sirven el sitio completo en
+paralelo. Esto explica gran parte de las 193 URLs marcadas por Google como
+"página alternativa con etiqueta canónica adecuada" (Google lo gestiona
+correctamente vía la etiqueta canónica de cada página, pero desperdicia
+presupuesto de rastreo rastreando el duplicado). Se intentó arreglar con
+una regla en `_redirects` (`https://www.thepainters.es/* -> https://thepainters.es/:splat`)
+pero Cloudflare Pages no aplica redirecciones por host cuando ambos
+dominios cuelgan del mismo proyecto — se comprobó que `thepainters.es` no
+está gestionado como zona completa de Cloudflare en la cuenta
+`ccfv135` (solo aparece `futuresynap.com`), así que no hay Redirect Rules
+ni Bulk Redirects disponibles para arreglarlo desde ahí. **Queda pendiente
+para Christian**: revisar dónde está delegado el DNS real de
+`thepainters.es` y añadir la redirección 301 www→apex al nivel que
+corresponda (registrador, o delegar el dominio a Cloudflare como zona
+completa).
+
+**Consultas reales con más impresiones** (Search Console, 3 meses): "the
+painters" (45), "pintor(es) en/de torrevieja" (73+73+49), "painters denia"
+(61 — fuera de zona de servicio, no se persigue), "professional painters"
+(60), "interior painting torrevieja" (48). **Páginas con más impresiones**:
+home (982), `/en/` (346, con una caída reciente del 50% marcada como
+recomendación por Google), `/about/` (173 — URL WordPress antigua que
+sigue en el índice de Google y redirige correctamente), y ya aparece
+`/en/blog/cost-to-paint-a-villa-costa-blanca/` con tráfico propio (20
+impresiones), validando la inversión en blog.
+
+**3 artículos de blog nuevos** (español, siguiendo la plantilla ya
+establecida, ~620-635 palabras cada uno, JSON-LD Article+BreadcrumbList):
+- `/blog/cuanto-cuesta-andamio-pintar-fachada-comunidad/` — rango de precio
+  real del andamio (fuente: mismo rango ya citado en `/precios-pintura/`),
+  enlazado desde ahí y desde `/servicios/pintura-comunidades-vecinos/`.
+- `/blog/como-elegir-pintor-de-confianza-torrevieja/` — checklist de
+  confianza (seguro RC, equipo propio, presupuesto por escrito, reseñas
+  reales — ahora respaldado por las 10 reseñas reales de Google
+  encontradas el 2026-08-07).
+- `/blog/presupuesto-pintura-online-inteligencia-artificial/` — cómo
+  funciona el presupuestador con IA, describiendo los pasos reales del
+  asistente (tipo de proyecto, superficie, 3-6 fotos, código postal,
+  ocupada o no) sin inventar capacidades, enlazado desde
+  `/presupuesto-online/`.
+
+Añadidas al hub `/blog/` y a `sitemap.xml` (304 URLs totales). Verificado:
+0 enlaces rotos de 12.551, 283/283 bloques JSON-LD válidos. Desplegado
+(hash `224fe0e0`) y solicitada indexación manual de los 3 artículos en
+Search Console.

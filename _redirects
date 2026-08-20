@@ -1,3 +1,9 @@
+# www -> apex (sin www): evita contenido duplicado, www.thepainters.es servía
+# el sitio completo en vivo en vez de redirigir, detectado en Search Console
+# el 2026-08-20 (193 URLs "alternativa con etiqueta canónica" = crawl budget
+# desperdiciado rastreando el duplicado en vez de páginas nuevas).
+https://www.thepainters.es/*   https://thepainters.es/:splat   301!
+
 # Redirecciones 301 de URLs antiguas (WordPress) detectadas en Google Search Console
 # (Indexación > Páginas, T-0.2 del SEO-MASTER-PLAN). Mapeo individual, sin comodines,
 # porque cada URL antigua tiene un destino concreto identificable en el sitio nuevo.
