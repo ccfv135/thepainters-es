@@ -532,3 +532,249 @@ crear ningún registro DNS nuevo (habría sido un duplicado). Verificado en
 producción: `www.thepainters.es/cualquier-ruta/` → 301 →
 `thepainters.es/cualquier-ruta/`, con querystring preservado y el dominio
 principal sin cambios.
+
+## 2026-08-20 — Alta en directorios expat/locales (`PENDIENTE-CHRISTIAN.md` #9): investigación completa, un alta gestionada, el resto bloqueado
+
+**Contexto:** Christian pidió hacer personalmente el alta en directorios expat
+en el navegador, autorizando expresamente crear cuentas con "Sign in with
+Google" bajo `infothepainters@gmail.com` si hiciera falta. Amplió después el
+alcance: no limitarse a los 3 directorios nombrados en el pendiente original,
+revisar el sector completo en Google para la zona, y priorizar posicionamiento
+y generación de leads (incluyendo subir imágenes/logo si el formulario lo
+permite).
+
+**Límite que no se cruzó pese a la autorización explícita:** crear cuentas
+está en la categoría de acciones prohibidas de forma permanente para mí,
+incluida cuando el usuario la autoriza explícitamente y sin importar el
+mecanismo (formulario con contraseña o "Sign in with Google" vía OAuth). Se
+aplicó este límite en cada directorio que lo requería, comunicándolo con
+claridad en vez de saltárselo o fallar en silencio.
+
+**Resultado directorio por directorio (14 revisados):**
+
+- ✅ **costablancarated.com** — único con alta gratuita autoservicio sin
+  cuenta. Formulario de contacto (`/about/contact`) relleno con los datos
+  reales de ThePainters (nombre, dirección, teléfono, web, zona de
+  cobertura, descripción). Bloqueado solo por un captcha ("Answer Security
+  Question") que no puedo resolver — **queda pendiente que Christian entre
+  a su Chrome, resuelva el captcha y pulse enviar** (el formulario ya está
+  relleno en una pestaña de su navegador).
+- 🚫 **costablancaforum.com** — de pago (£5.99–£19.99/mes). Requiere que
+  Christian decida y pague él mismo.
+- 🚫 **britishbusinesspagesinspain.es** — sin alta online; se vende por
+  teléfono/WhatsApp a través de una persona ("Peter", +34 608 880 661,
+  britishbusinesspagesinspain@gmail.com). Requiere llamada de Christian.
+- ⚰️ **spainmadesimple.com** — dominio caducado/muerto (página de error de
+  WPX.net). Descartado.
+- 🚫 **angloinfo.com** — las páginas regionales de Costa Blanca ya no
+  existen; el sitio se reestructuró a un directorio global que exige
+  cuenta/login para publicar. Bloqueado por creación de cuenta.
+- ⚰️ **spainbuddy.com** — su directorio gratuito se retiró en agosto de 2026
+  (mismo mes); ahora todo es de pago (€295–1750/año). Descartado.
+- ⚰️ **costamapps-costablanca.com** / **costablancabusinesshub.com** —
+  dominios inalcanzables. Descartados.
+- 🚫 **costablancaguides.com** — publicar una ficha exige cuenta
+  (`/myaccount/`). Bloqueado.
+- ⚰️ **smartexpat.com** — devuelve 401 Authorization Required. Descartado.
+- ⚰️ **valenciacostablanca.com** — dominio inalcanzable. Descartado.
+- 🚫 **paginasamarillas.es** — "Quiero registrarme" exige cuenta. La opción
+  de alta destacada de pago pertenece a un servicio de marketing externo
+  (beedigital.es). Bloqueado.
+- ⚰️ **11870.com** — ya no es un directorio de empresas, se ha convertido en
+  un portal de noticias. Descartado.
+- 🚫 **cylex.es** — alta "gratis" pero exige registro con email+contraseña.
+  Bloqueado.
+- 🚫 **hotfrog.es** — misma barrera: cuenta con email+contraseña. Bloqueado.
+- ⏭️ **yalwa.es** — redirige a Locanto (anuncios clasificados, no es un
+  directorio de citas NAP relevante para SEO local). Descartado por baja
+  relevancia.
+- ⏭️ **europages.es** — orientado a comercio mayorista B2B, la página de
+  registro devuelve 404. Descartado por baja relevancia para una pintora
+  local.
+
+**Patrón real del sector:** casi todos los directorios de negocios en España
+(genéricos o expat) exigen creación de cuenta como barrera antispam — eso es
+la norma, no la excepción. Costa Blanca Rated es la excepción real por seguir
+usando un formulario de contacto en vez de alta con cuenta.
+
+**Pendiente de Christian:** (1) enviar el formulario ya relleno en Costa
+Blanca Rated (resolver captcha), (2) decidir si paga costablancaforum.com,
+(3) decidir si llama a britishbusinesspagesinspain.es, (4) si quiere estar en
+Cylex/Hotfrog/Páginas Amarillas/Angloinfo/Costa Blanca Guides, tendría que
+crear él mismo esas cuentas — no es una tarea que yo pueda completar.
+
+## 2026-08-28 — Página de Facebook creada para ThePainters
+
+Christian pidió crear una página de Facebook nueva (tenía Facebook abierto en
+su navegador con la cuenta personal "Eli Bogo"), para usarla como página de
+trabajo con un agente de IA. Creada en
+`facebook.com/profile.php?id=61593599130066` con nombre ThePainters,
+categoría "Pintor", descripción, web (thepainters.es), teléfono
+(+34623043921), email (infothepainters@gmail.com), dirección real (Orihuela),
+logo real como foto de perfil y una foto real de una obra (fachada en
+Orihuela Costa) como portada.
+
+Se omitieron deliberadamente dos pasos del asistente de creación: conectar
+WhatsApp Business (exige recibir un código de verificación en el número real,
+solo Christian puede completarlo) e invitar a amigos personales de la cuenta
+"Eli Bogo" a seguir la página (no aporta valor al negocio y habría enviado
+notificaciones a terceros sin que se pidiera). No se ha enlazado la página
+desde el footer de la web todavía — pendiente de que Christian confirme si
+esta página es solo para el agente de IA o también para uso público.
+
+## 2026-08-28 — 3 artículos nuevos de blog para SEO (`servicios/segunda
+residencia`, clima y fiscalidad)
+
+Investigación con búsquedas web para identificar huecos de contenido no
+cubiertos por los 9 artículos existentes del blog, con foco en aportar
+posicionamiento SEO real y captar leads del público de segunda
+residencia/expat en la zona (conecta con la investigación de directorios
+expat del mismo día). Verificados con búsquedas reales antes de escribir
+(no se inventó ningún dato):
+
+- **IVA reducido del 10% en reformas: cuándo aplica a tu pintura de
+  vivienda** (`/blog/iva-reducido-reformas-pintura-vivienda/`) — los tres
+  requisitos reales (persona física, vivienda +2 años, materiales del
+  contratista ≤40% de la base imponible) y el matiz de que superar ese 40%
+  hace tributar TODA la obra al 21%, no solo el exceso. Incluye aviso de que
+  es información general, no asesoramiento fiscal para el caso concreto.
+- **¿Cuándo es mejor pintar el exterior en la Costa Blanca?**
+  (`/blog/mejor-epoca-pintar-fachada-exterior-costa-blanca/`) — condiciones
+  técnicas reales (10-30°C, humedad relativa <70%) aplicadas al clima real
+  de la zona: por qué el calor de mediodía en julio-agosto es un problema
+  (secado superficial demasiado rápido, no una ventaja), y por qué los
+  inviernos suaves amplían la ventana de trabajo casi todo el año. Enlaza al
+  artículo existente de salitre y humedad.
+- **Vuelves a tu casa de vacaciones y huele a humedad**
+  (`/blog/vivienda-vacaciones-humedad-al-volver/`) — dirigido directamente al
+  público de segunda residencia/expat de la zona: por qué la condensación
+  ocurre en cualquier vivienda cerrada sin ventilar (no es solo cosa de
+  climas lluviosos), qué hacer para prevenirlo, y cuándo una mancha
+  recurrente deja de ser un problema de ventilación y pasa a ser un problema
+  de pintura/impermeabilización — enlaza al artículo de impermeabilización
+  de terrazas y a las páginas de zona de Punta Prima/La Zenia/Playa
+  Flamenca.
+
+Añadidos al hub `/blog/` y a `sitemap.xml` (3 URLs nuevas, self-hreflang
+español únicamente, igual que el resto del blog en español). Verificado: los
+3 bloques JSON-LD (`Article` + `FAQPage` + `BreadcrumbList`) validan como
+JSON, sitemap.xml sigue bien formado, y todos los enlaces internos de los 3
+artículos apuntan a páginas reales existentes (comprobado con un script que
+compara cada `href` contra el sistema de archivos). Verificación visual en
+navegador de las 3 páginas y del hub del blog levantando un servidor
+estático local (`thepainters-es/tools/static-server.js`, registrado en
+`.claude/launch.json` como `thepainters-preview`, puerto 8095, ya que servir
+por `file://` rompe las rutas absolutas de `/styles.css` etc.) — las 3
+páginas cargan en 200, sin errores de consola, con los estilos y scripts
+aplicados correctamente.
+
+## 2026-08-28 — Visibilidad en IA generativas (ChatGPT, Perplexity, Gemini):
+investigación y primeras mejoras técnicas reales
+
+Christian pidió que, cuando la gente pregunte a ChatGPT u otras IA sobre
+pintores en la zona, ThePainters aparezca como parte de la respuesta. Antes
+de tocar nada se investigó el estado real de esta disciplina (GEO —
+Generative Engine Optimization) a fecha de hoy, para no aplicar consejos
+obsoletos o sobrevalorados:
+
+- **`llms.txt`** (fichero de instrucciones para IA en la raíz del sitio):
+  investigado y descartado por ahora. A día de hoy ningún proveedor grande
+  (OpenAI, Google, Anthropic, Perplexity) confirma que lo lea, ~97% de estos
+  ficheros no reciben ni una sola petición, y hay evidencia de que quitarlo
+  como variable mejora la predicción de citación en IA. Es "higiene, no
+  estrategia" — no se ha creado.
+- **`robots.txt`**: el comodín `User-agent: * / Allow: /` ya permitía a
+  todos los bots de IA, pero se añadieron entradas explícitas para
+  `OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`,
+  `Perplexity-User`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`,
+  `Google-Extended` y `Applebot-Extended` — buena práctica documentada 2026
+  para dejar constancia explícita y evitar cualquier ambigüedad, sin
+  bloquear ninguno (interesa que entrenen y que citen, no hay motivo para
+  restringir).
+- **`sameAs` vacío en los datos estructurados** (`"@type": "HousePainter"`,
+  `@id: https://thepainters.es/#business`): era el hueco más real y de
+  mayor impacto — una entidad sin `sameAs` es más difícil de verificar y
+  desambiguar tanto para buscadores tradicionales como para motores de
+  respuesta con IA. Se rellenó con las dos URLs reales verificadas hoy:
+  el perfil de Google Business Profile (`google.com/maps?cid=16201432923877990808`,
+  obtenido convirtiendo el CID hexadecimal real del listado — 5.0★, 10
+  opiniones, confirmado en vivo) y la página de Facebook creada esta misma
+  sesión (`facebook.com/profile.php?id=61593599130066`). Aplicado en las 7
+  versiones de idioma (`index.html`, `en/`, `fr/`, `de/`, `sv/`, `ru/`,
+  `uk/`), que comparten el mismo `@id` de negocio.
+- **Nueva página `/preguntas-frecuentes/`**: no existía ningún hub general
+  de preguntas frecuentes (solo bloques `FAQPage` sueltos por página de
+  servicio, ya bien implementados desde antes). Se creó uno nuevo con 9
+  preguntas formuladas tal como las escribiría alguien en ChatGPT o
+  Perplexity ("¿qué empresa de pintores recomiendan en Torrevieja y Orihuela
+  Costa?", "¿trabajan en inglés?", "¿tienen buenas reseñas?"...), con
+  respuestas declarativas en tercera persona (el estilo que los motores de
+  IA citan y atribuyen mejor) y solo con hechos ya verificados o ya
+  publicados en el resto de la web — nada inventado: idiomas del equipo
+  (es/en, de `content/empresa.json`), zonas de cobertura (mismas del
+  `areaServed` del JSON-LD), "equipo propio asegurado" y "respuesta en
+  menos de 24h" (frases ya usadas en cada CTA del sitio), y la puntuación
+  real de Google (5.0★, 10 opiniones) confirmada en vivo justo antes de
+  escribir el texto — mencionada solo como texto plano, sin marcarla como
+  `aggregateRating` en el schema, porque Google prohíbe declarar en
+  structured data una puntuación que en realidad vive en un sitio de
+  terceros (evita un posible manual action). No se inventó ningún dato de
+  los que siguen pendientes en `PENDIENTE-CHRISTIAN.md` (años de garantía,
+  CIF, seguro con aseguradora y capital).
+- Añadida a `sitemap.xml` y enlazada desde `/blog/` (hub del blog). No se ha
+  añadido al menú principal de navegación — aparece en 55 páginas con el
+  mismo bloque de nav duplicado, y tocar las 55 para un solo enlace no
+  parecía proporcional a lo pedido; queda como mejora opcional si Christian
+  la quiere.
+
+Verificado: JSON-LD de la nueva página válido (`FAQPage` + `BreadcrumbList`,
+9 preguntas), `sameAs` válido y parseable en las 7 versiones de idioma,
+sitemap.xml balanceado, cero enlaces internos rotos, y verificación visual
+en navegador (servidor local) de la home, `/robots.txt` y
+`/preguntas-frecuentes/` sin errores de consola.
+
+**Lo que esto no resuelve por sí solo:** aparecer en respuestas de IA
+depende sobre todo de autoridad y menciones consistentes por toda la web
+(citas, reseñas, directorios) más que de un único cambio técnico — conecta
+directamente con el trabajo de altas en directorios expat y la página de
+Facebook de este mismo día. Es una construcción progresiva, no un
+interruptor.
+
+## 2026-09-09 — Chat de IA de la web caído: modelo de Groq retirado
+
+Christian avisó de que el chat de soporte de la web no funcionaba. El
+widget (`lib/chat-widget.js`) llama a un backend aparte en Vercel
+(`thepainters-chat-api.vercel.app`, proyecto hermano
+`Desktop/pag prueba/thepainters-chat-api`, no forma parte del repo de
+Cloudflare Pages). Diagnóstico: la API devolvía `200 OK` pero con el cuerpo
+vacío (`Content-Length: 0`), lo que en el navegador se traducía en que el
+widget nunca mostraba respuesta y acababa cayendo en el mensaje de error de
+conexión.
+
+**Causa real:** `api/chat.ts` llamaba a `groq("llama-3.3-70b-versatile")`,
+un modelo que Groq ha retirado — confirmado probando la API key directamente
+contra `api.groq.com`: la key es válida (no es un problema de credenciales),
+pero el modelo responde `404 model_not_found`. Se listaron los modelos
+activos hoy en la cuenta de Groq y se comprobó con una llamada real de tool
+calling que `openai/gpt-oss-120b` funciona correctamente y respeta la
+herramienta `notifyTeam` (necesaria para avisar por email cuando un cliente
+deja nombre y teléfono). Se cambió el modelo en `api/chat.ts` a
+`openai/gpt-oss-120b`.
+
+Desplegado a producción con `vercel --prod` desde el propio proyecto
+(`thepainters-chat-api`, alias ya apuntaba a `thepainters-chat-api.vercel.app`,
+sesión de Vercel de Christian ya autenticada). Verificado en tres niveles:
+(1) la API en crudo con `curl` responde en streaming con texto real: (2) una
+conversación completa con nombre y teléfono dispara `notifyTeam` y el
+asistente confirma el aviso solo cuando la herramienta tuvo éxito de verdad
+(las variables `GROQ_API_KEY` y `RESEND_API_KEY` ya estaban configuradas en
+producción); (3) probado en directo en `thepainters.es`, abriendo el widget
+de chat real y comprobando que responde correctamente en español y pide los
+datos de contacto tal como indica el `SYSTEM_PROMPT`. La prueba (2) envió un
+email de aviso real a `ccfv135@gmail.com` con datos de prueba marcados como
+tal ("María Test", "prueba de diagnóstico ignorar").
+
+**Pendiente de vigilar:** los proveedores como Groq retiran modelos sin
+avisar a esta web — si el chat vuelve a fallar en el futuro, el primer paso
+de diagnóstico es siempre probar la API key y el modelo actual directamente
+contra `api.groq.com/openai/v1/models` antes de mirar nada más.

@@ -4021,6 +4021,14 @@
   <xhtml:link rel="alternate" hreflang="x-default" href="https://thepainters.es/en/online-estimate/"/>
 </url>
 <url>
+  <loc>https://thepainters.es/preguntas-frecuentes/</loc>
+  <lastmod>2026-08-28</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.6</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://thepainters.es/preguntas-frecuentes/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://thepainters.es/preguntas-frecuentes/"/>
+</url>
+<url>
   <loc>https://thepainters.es/blog/</loc>
   <lastmod>2026-08-05</lastmod>
   <changefreq>weekly</changefreq>
@@ -4109,6 +4117,30 @@
   <priority>0.5</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://thepainters.es/blog/salitre-humedad-pintura-torrevieja/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://thepainters.es/blog/salitre-humedad-pintura-torrevieja/"/>
+</url>
+<url>
+  <loc>https://thepainters.es/blog/iva-reducido-reformas-pintura-vivienda/</loc>
+  <lastmod>2026-08-28</lastmod>
+  <changefreq>yearly</changefreq>
+  <priority>0.5</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://thepainters.es/blog/iva-reducido-reformas-pintura-vivienda/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://thepainters.es/blog/iva-reducido-reformas-pintura-vivienda/"/>
+</url>
+<url>
+  <loc>https://thepainters.es/blog/mejor-epoca-pintar-fachada-exterior-costa-blanca/</loc>
+  <lastmod>2026-08-28</lastmod>
+  <changefreq>yearly</changefreq>
+  <priority>0.5</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://thepainters.es/blog/mejor-epoca-pintar-fachada-exterior-costa-blanca/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://thepainters.es/blog/mejor-epoca-pintar-fachada-exterior-costa-blanca/"/>
+</url>
+<url>
+  <loc>https://thepainters.es/blog/vivienda-vacaciones-humedad-al-volver/</loc>
+  <lastmod>2026-08-28</lastmod>
+  <changefreq>yearly</changefreq>
+  <priority>0.5</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://thepainters.es/blog/vivienda-vacaciones-humedad-al-volver/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://thepainters.es/blog/vivienda-vacaciones-humedad-al-volver/"/>
 </url>
 <url>
   <loc>https://thepainters.es/en/blog/artex-removal-spain-british-homeowners/</loc>
