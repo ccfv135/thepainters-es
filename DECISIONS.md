@@ -791,3 +791,36 @@ desplegó a producción con `wrangler pages deploy . --project-name=thepainters`
 
 Verificado en vivo con `curl` (200 OK) en las 3 URLs de artículos, en
 `/preguntas-frecuentes/`, `/sitemap.xml` y `/robots.txt`.
+
+## 2026-09-23 — 3 artículos de blog nuevos (posicionamiento orgánico + captación)
+
+Christian pidió 3 entradas de blog nuevas, esta vez pensadas específicamente
+para SEO orgánico y para atraer clientes nuevos (no solo informar a los ya
+interesados). Antes de escribir se revisaron los 12 artículos ya publicados
+para no solapar tema ni palabra clave. Se eligieron tres ángulos sin cubrir:
+
+1. **`pintura-antioxidante-rejas-barandillas-ambiente-marino`** — el salitre
+   ya se había tratado para fachadas (ver `salitre-humedad-pintura-torrevieja`)
+   pero no para metal (rejas, barandillas, verjas de comunidad), que se oxida
+   por un mecanismo distinto y es un problema real y muy local en primera
+   línea de playa.
+2. **`pintar-antes-de-vender-piso-costa-blanca`** — dirigido a un segmento de
+   cliente nuevo (propietarios que venden, muchos de ellos extranjeros con
+   segunda residencia), no cubierto por ningún artículo anterior.
+3. **`tipos-pintura-exterior-acrilica-silicona-siloxanica`** — guía técnica
+   comparativa (acrílica/silicona/siloxánica) con alto volumen de búsqueda
+   informacional, que refuerza autoridad técnica y enlaza con los artículos
+   de salitre y de mejor época para pintar.
+
+Mismo patrón que los artículos anteriores: `@graph` con `Article` + `FAQPage`
+(2 preguntas cada uno) + `BreadcrumbList`, enlazados entre sí y con los
+artículos previos relevantes, sin inventar ningún dato de los pendientes en
+`PENDIENTE-CHRISTIAN.md` (precios por m², años de garantía, etc. — el
+artículo de tipos de pintura habla de coste relativo, nunca de cifras).
+
+Añadidos a `/blog/` (3 tarjetas nuevas) y a `sitemap.xml`. Verificado:
+JSON-LD válido en los 3 (parseado con Node), sitemap balanceado (311
+`<url>`/`</url>`), cero enlaces internos rotos, y revisión visual en
+navegador (servidor local) del primer artículo sin errores de consola.
+Desplegado con `wrangler pages deploy` y verificado con `curl` (200 OK) en
+las 3 URLs, en `/blog/` y en `/sitemap.xml` sobre el dominio real.
