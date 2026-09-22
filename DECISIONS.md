@@ -778,3 +778,16 @@ tal ("María Test", "prueba de diagnóstico ignorar").
 avisar a esta web — si el chat vuelve a fallar en el futuro, el primer paso
 de diagnóstico es siempre probar la API key y el modelo actual directamente
 contra `api.groq.com/openai/v1/models` antes de mirar nada más.
+
+## 2026-09-22 — Despliegue a producción: 3 artículos de blog, FAQ y señales GEO
+
+Christian pidió subir las 3 entradas de blog nuevas (objetivo: posicionamiento
+orgánico y clientes nuevos). Los ficheros ya estaban escritos desde la sesión
+del 2026-09-09 pero seguían solo en local (sin commit ni deploy). Se hizo
+commit en git (excluyendo `services/cv`, que es un submódulo aparte del
+servicio de recoloreado en Render, sin relación con este cambio) y se
+desplegó a producción con `wrangler pages deploy . --project-name=thepainters`
+(490 ficheros, 47 nuevos/modificados subidos).
+
+Verificado en vivo con `curl` (200 OK) en las 3 URLs de artículos, en
+`/preguntas-frecuentes/`, `/sitemap.xml` y `/robots.txt`.
