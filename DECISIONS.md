@@ -824,3 +824,68 @@ JSON-LD válido en los 3 (parseado con Node), sitemap balanceado (311
 navegador (servidor local) del primer artículo sin errores de consola.
 Desplegado con `wrangler pages deploy` y verificado con `curl` (200 OK) en
 las 3 URLs, en `/blog/` y en `/sitemap.xml` sobre el dominio real.
+
+## 2026-09-30 — Auditoría de Search Console e indexación manual
+
+Christian dejó Search Console abierto (cuenta `infothepainters@gmail.com`,
+propiedad `sc-domain:thepainters.es`) y pidió una auditoría de posicionamiento
+e indexar lo que faltara. Acceso vía Claude in Chrome (la extensión estaba
+desconectada al empezar; Christian la reconectó durante la sesión).
+
+**Estado de indexación**: 284 páginas indexadas / 282 no indexadas. Desglose
+de las no indexadas (todo revisado motivo por motivo, no solo la cifra
+global):
+- **184 — "Página alternativa con etiqueta canónica adecuada"**: son las
+  variantes `www.thepainters.es/*` de páginas que ya existen en `thepainters.es`.
+  Correcto y esperado — Google las reconoce como duplicado y canonicaliza
+  bien. No requiere acción (relacionado con el hallazgo de www duplicado del
+  2026-08-20, ya resuelto).
+- **58 — "Excluida por etiqueta noindex"**: páginas legales (aviso legal,
+  privacidad, cookies) en las 7 versiones de idioma. Confirmado en el código
+  fuente (`aviso-legal.html`, `privacidad.html`, `cookies.html` llevan
+  `<meta name="robots" content="noindex">` a propósito). Decisión de diseño
+  correcta — no tiene sentido indexar boilerplate legal. No requiere acción.
+- **24 — "Página con redirección"**: redirecciones esperadas (`.html` →
+  URL limpia, `www` → no-`www`). No requiere acción.
+- **14 — "Descubierta: actualmente sin indexar"**: 13 son páginas legales
+  `.html` (duplicado de las de arriba, de bajo valor) y **1 es un artículo
+  real sin indexar**: `/blog/presupuesto-pintura-online-inteligencia-artificial/`.
+- **2 — "Rastreada: actualmente sin indexar"**: `/contact/` y `/about/`,
+  URLs heredadas que devuelven 301 hacia `/contacto/` y `/` — Google las
+  rastreó, vio la redirección y decidió no indexarlas por separado. Correcto,
+  no requiere acción.
+
+**Indexación manual solicitada** (Inspección de URLs → Solicitar indexación)
+para las páginas de contenido real que no estaban indexadas:
+1. `/blog/presupuesto-pintura-online-inteligencia-artificial/` (artículo
+   antiguo, nunca se había indexado pese a estar en el sitemap desde su
+   publicación)
+2. `/blog/mejor-epoca-pintar-fachada-exterior-costa-blanca/` (del 2026-08-28)
+3. `/blog/pintar-antes-de-vender-piso-costa-blanca/` (del 2026-09-23)
+
+De los 8 artículos/páginas nuevos de las últimas semanas, 5 ya estaban
+indexados sin intervención (`pintura-antioxidante-rejas-barandillas-ambiente-marino`,
+`tipos-pintura-exterior-acrilica-silicona-siloxanica`, `preguntas-frecuentes`,
+`iva-reducido-reformas-pintura-vivienda`, `vivienda-vacaciones-humedad-al-volver`).
+Sitemap verificado como "Correcto", leído por Google el mismo día
+(30/9/2026), 311 páginas descubiertas — coincide con el recuento local.
+
+**Rendimiento (3 meses)**: 129 clics, 5.230 impresiones, CTR 2,5%, con
+tendencia de impresiones claramente al alza desde finales de junio.
+Consultas con más impresiones pero pocos clics: "pintores en torrevieja" (85
+impresiones / 1 clic), "pintores orihuela costa" (25 / 1) — sugiere que
+aparecen pero no en posición alta; sería la siguiente palanca a trabajar,
+fuera del alcance de esta tarea de indexación.
+
+**Hallazgo relevante para el trabajo de GEO del 2026-09-XX**: el nuevo
+informe de Search Console "Funciones de IA generativa" (Resúmenes de IA de
+Google, beta) muestra **370 impresiones en 3 meses con tendencia creciente
+marcada** (de prácticamente 0 a finales de junio a picos de 12-18/día a
+finales de septiembre), repartidas en 80 páginas distintas. La página más
+citada es `/precios-pintura/` (71 impresiones), seguida de la home y de
+variantes de idioma (EN, SV, RU, DE). Es la primera confirmación con datos
+reales de que las señales de GEO trabajadas (sameAs, robots.txt para
+crawlers de IA, FAQPage) se traducen en presencia real dentro de respuestas
+generadas por IA de Google — no es prueba de aparición en ChatGPT/Perplexity
+(Search Console no mide eso), pero sí de la pieza de Google que sí se puede
+medir.
