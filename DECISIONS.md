@@ -889,3 +889,36 @@ crawlers de IA, FAQPage) se traducen en presencia real dentro de respuestas
 generadas por IA de Google — no es prueba de aparición en ChatGPT/Perplexity
 (Search Console no mide eso), pero sí de la pieza de Google que sí se puede
 medir.
+
+## 2026-11-23 — 4 artículos de blog nuevos (alquiler vacacional, preparación, cocinas y baños, carpintería exterior)
+
+Christian pidió 4 entradas más para el blog. Se revisaron los 15 artículos
+ya publicados para no solapar tema y se eligieron cuatro ángulos sin cubrir:
+
+1. `pintar-vivienda-alquiler-vacacional-torrevieja` — propietarios de
+   apartamento turístico (segmento nuevo, muy presente en la zona): pintura
+   lavable, retoques frente a repintado de paño completo, un solo color base.
+2. `preparar-paredes-antes-de-pintar-guia` — guía evergreen de preparación
+   del soporte; sirve además como argumento para comparar presupuestos.
+3. `pintura-cocinas-banos-antimoho-acabado` — qué hace y qué no hace la
+   pintura antimoho, acabados por estancia, ventilación.
+4. `lacar-barnizar-puertas-ventanas-exterior-sol-salitre` — carpintería
+   exterior (madera, aluminio, PVC) frente a sol y salitre; enlaza con el
+   servicio de lacado y con los artículos de salitre y antioxidante.
+
+Mismo patrón (`Article` + `FAQPage` con 2 preguntas + `BreadcrumbList`),
+enlazados con artículos y servicios existentes, sin cifras de precio ni
+ningún dato de los pendientes en `PENDIENTE-CHRISTIAN.md`. Las únicas
+referencias técnicas son generales y comprobables (clases de resistencia al
+frote húmedo de la norma UNE-EN 13300; limitación de colores oscuros en PVC
+según fabricante). Los artículos se generaron con un script a partir de la
+plantilla de `tipos-pintura-exterior-...` (el script vive en el scratchpad de
+la sesión, no en el repo).
+
+Ajuste tras validar: títulos recortados a 55-62 caracteres y descripciones a
+134-158 (la primera versión pasaba de 70 y de 165, se truncarían en Google).
+Verificado: JSON-LD válido en los 4, 0 enlaces internos rotos, sitemap
+balanceado (315 `<url>`), 19 tarjetas en `/blog/`, render local sin errores
+de consola. Desplegado con `wrangler pages deploy` y verificado con `curl`
+(200) en las 4 URLs, en `/blog/` y en `/sitemap.xml`. Pendiente: solicitar
+indexación manual en Search Console (cuenta `infothepainters@gmail.com`).
