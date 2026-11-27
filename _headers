@@ -4,7 +4,7 @@
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=86400
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://app.cal.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://thepainters-chat-api.vercel.app https://*.cal.com blob:; frame-src https://*.cal.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://app.cal.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://thepainters-chat-api.vercel.app https://*.cal.com https://cloudflareinsights.com blob:; frame-src https://*.cal.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'
 
 # Ficheros versionados con ?v=... (tools/verify-dist.mjs comprueba que cada cambio sube la versión)
 /styles.css
