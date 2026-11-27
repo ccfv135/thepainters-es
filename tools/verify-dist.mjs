@@ -1,6 +1,7 @@
 // Comprueba dist/ antes de desplegar: nada interno, enlaces internos que resuelven, versiones ?v= y sitemap coherente.
 // Uso: node tools/verify-dist.mjs   (código de salida 1 si hay errores)
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DENY, walk, isNoindex } from "./site-config.mjs";
@@ -49,6 +50,25 @@ for (const f of htmlFiles) {
 for (const [u, from] of broken) errors.push(`enlace roto: ${u} (en ${from})`);
 for (const u of unversioned) warns.push(`recurso sin ?v= (no apto para caché inmutable): ${u}`);
 
+// 2b) Versionado: un fichero con caché inmutable no puede cambiar sin subir su ?v=
+// Estado en tools/asset-versions.json; se actualiza con --record tras un despliegue correcto.
+const VERS = path.join(ROOT, "tools", "asset-versions.json");
+const state = fs.existsSync(VERS) ? JSON.parse(fs.readFileSync(VERS, "utf8")) : {};
+const seen = {};
+for (const f of htmlFiles) {
+  const html = fs.readFileSync(f, "utf8");
+  for (const m of html.matchAll(/(?:href|src)="(\/(?:main\.js|styles\.css|lib\/[^"?]+\.js))\?v=([A-Za-z0-9]+)"/g)) seen[m[1]] = seen[m[1]] || new Set(), seen[m[1]].add(m[2]);
+}
+const nextState = { ...state };
+for (const [asset, versions] of Object.entries(seen)) {
+  if (versions.size > 1) errors.push(`versiones mezcladas de ${asset}: ${[...versions].join(", ")}`);
+  const v = [...versions][0];
+  const hash = crypto.createHash("sha1").update(fs.readFileSync(path.join(DIST, asset))).digest("hex").slice(0, 16);
+  const prev = state[asset];
+  if (prev && prev.v === v && prev.hash !== hash) errors.push(`${asset} cambió pero sigue con ?v=${v}: sube la versión en las páginas`);
+  nextState[asset] = { v, hash };
+}
+
 // 3) Sitemap coherente
 const smPath = path.join(DIST, "sitemap.xml");
 if (fs.existsSync(smPath)) {
@@ -70,4 +90,8 @@ console.log(`dist/: ${all.length} ficheros, ${htmlFiles.length} páginas HTML`);
 for (const w of warns) console.log("AVISO  " + w);
 for (const e of errors) console.log("ERROR  " + e);
 if (errors.length) { console.log(`\n${errors.length} error(es). No desplegar.`); process.exit(1); }
+if (process.argv.includes("--record")) {
+  fs.writeFileSync(VERS, JSON.stringify(nextState, null, 1) + "\n", "utf8");
+  console.log("versiones registradas en tools/asset-versions.json");
+}
 console.log("OK: dist/ listo para desplegar.");

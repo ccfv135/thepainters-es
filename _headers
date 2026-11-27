@@ -1,0 +1,24 @@
+# Cabeceras de Cloudflare Pages (SEC-2). Las reglas que coinciden se SUMAN; "! Nombre" quita un valor heredado.
+
+/*
+  X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=86400
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://app.cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://thepainters-chat-api.vercel.app https://*.cal.com blob:; frame-src https://*.cal.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'
+
+# Ficheros versionados con ?v=... (tools/verify-dist.mjs comprueba que cada cambio sube la versión)
+/styles.css
+  Cache-Control: public, max-age=31536000, immutable
+/main.js
+  Cache-Control: public, max-age=31536000, immutable
+/lib/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Sin ?v= en las páginas: caché corta
+/lib/manifest.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# Imágenes con nombre fijo: una semana (se pueden sustituir sin cambiar la URL)
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

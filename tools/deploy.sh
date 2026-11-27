@@ -6,5 +6,5 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 node tools/build-sitemap.mjs
 node tools/build-dist.mjs
-node tools/verify-dist.mjs
+node tools/verify-dist.mjs --record
 npx wrangler pages deploy dist --project-name=thepainters --commit-dirty=true "$@"
