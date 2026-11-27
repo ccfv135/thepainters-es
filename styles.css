@@ -240,7 +240,7 @@ section { padding-block: clamp(4rem, 9vw, 7.5rem); }
   position: absolute; inset: 0;
   background:
     linear-gradient(0deg, rgba(250,250,250,0.9) 0%, rgba(250,250,250,0.25) 30%, transparent 55%),
-    linear-gradient(100deg, rgba(250,250,250,0.97) 0%, rgba(250,250,250,0.88) 40%, rgba(250,250,250,0.6) 66%, rgba(250,250,250,0.3) 100%);
+    linear-gradient(100deg, rgba(250,250,250,0.94) 0%, rgba(250,250,250,0.82) 40%, rgba(250,250,250,0.5) 66%, rgba(250,250,250,0.22) 100%);
 }
 .hero-grain {
   position: absolute; inset: 0; z-index: 1; opacity: 0.035; mix-blend-mode: multiply; pointer-events: none;
@@ -262,7 +262,7 @@ h1.kicker { line-height: inherit; text-wrap: wrap; }
 .hero-title em { font-style: italic; color: var(--accent); font-weight: 500; }
 .hero-sub {
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  color: var(--ink-mute);
+  color: var(--ink-soft);
   max-width: 52ch;
   margin-bottom: 2.4rem;
 }
@@ -270,7 +270,9 @@ h1.kicker { line-height: inherit; text-wrap: wrap; }
 .hero-stats { display: flex; gap: clamp(1.6rem, 4vw, 3.2rem); flex-wrap: wrap; }
 .hero-stat { display: flex; flex-direction: column; }
 .hero-stat strong { font-family: var(--serif); font-size: 1.7rem; color: var(--ink); }
-.hero-stat span { font-size: .82rem; color: var(--ink-mute); }
+.hero-stat span { font-size: .82rem; color: #55534E; }
+a.hero-stat { text-decoration: none; color: inherit; }
+a.hero-stat:hover strong, a.hero-stat:focus-visible strong { color: var(--accent); }
 
 /* =============================================================
    7. Trust strip
@@ -975,4 +977,31 @@ button[disabled] { opacity: .5; cursor: not-allowed; }
 
 @media (prefers-reduced-motion: reduce) {
   .chat-msg-assistant.is-typing::after { animation: none; content: "..."; }
+}
+
+
+/* =============================================================
+   Contacto rápido: teléfono en cabecera y barra fija en móvil
+   ============================================================= */
+.site-nav a.nav-phone { font-weight: 700; color: var(--ink); letter-spacing: .01em; }
+@media (min-width: 1181px) and (max-width: 1359px) { .site-nav a.nav-phone { display: none; } }
+.contact-bar { display: none; }
+@media (max-width: 768px) {
+  .contact-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 250;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: var(--ink);
+    box-shadow: 0 -6px 20px rgba(0,0,0,.18);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .contact-bar a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 56px; color: #fff; text-decoration: none;
+    font: 600 .72rem/1.1 var(--sans); letter-spacing: .02em;
+  }
+  .contact-bar a + a { border-left: 1px solid rgba(255,255,255,.14); }
+  .contact-bar a.cb-primary { background: var(--accent); }
+  .contact-bar svg { width: 20px; height: 20px; }
+  body.has-contact-bar { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  body.has-contact-bar .floating-actions { bottom: calc(56px + env(safe-area-inset-bottom) + .9rem); }
 }
