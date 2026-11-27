@@ -952,3 +952,40 @@ analítica y altas de directorios con cuenta propia.
 
 **Detalle técnico menor:** se añadió la entrada `thepainters-auditoria-preview` (puerto 8097) a
 `Desktop\pag prueba\.claude\launch.json` para previsualizar el informe en local.
+
+## 2026-11-27 — Ejecución del plan SEO: Fase 0 y parte de la Fase 1
+
+Christian pidió ejecutar el plan (`thepainters-PLAN-SEO-2026.md`). Todo en commits locales; producción: ver cada punto.
+
+**Ya en producción (desplegado y verificado a las 15:5x del 27/11):** SEC-1 (despliegue solo de `dist/` por lista de permitidos,
+`tools/build-dist.mjs` + `tools/verify-dist.mjs` + `tools/deploy.sh`; entradas nuevas sin clasificar en la raíz hacen fallar el build:
+ya detectó `.htaccess`), IDX-1 (sitemap generado desde las páginas con `lastmod` basado en cambios reales de contenido,
+`tools/build-sitemap.mjs`; 294 URLs, 0 legales), ONP-1 (Open Graph/Twitter en 294 páginas, 10 tarjetas 1200×630 generadas con sharp),
+ONP-2 (33 títulos y 5 descripciones acortados; H1 de las 7 home con la palabra clave; el eslogan pasa a `<p class="hero-title">`),
+INT-1 (sin redirección 302 por idioma; `lib/lang-suggest.js` sugiere el idioma con el hreflang de la página).
+La vista previa comparte la base de datos de producción: un evento de prueba enviado a `/api/track` se borró (fila id 201).
+**Nota SEC-0/SEC-1 en producción:** tras el despliegue 11 ficheros internos seguían respondiendo 200 por copias en la caché de Cloudflare
+(TTL 4 h); caducan solos. Purga manual: Cloudflare → Caché → Purga personalizada. Verificar con el sondeo D-2 del plan.
+
+**Hecho en local, pendiente de desplegar (lote 2):** NAP parcial (sede y área veraces en los 7 idiomas: «con sede en Orihuela Costa, trabajamos
+en Torrevieja y en toda la Vega Baja»; fuera «desde Valencia hasta Murcia»; JSON-LD del negocio con áreas reales, 7 idiomas, logo, descripción
+y hasMap), CRO-1 (barra de contacto fija en móvil `lib/contact-bar.js`; el teléfono de cabecera solo en el menú móvil: en escritorio no cabe
+y empujaba el logotipo), CRO-2 (valoración de Google en el hero y mejor contraste), SEC-2 (`_headers`: HSTS 1 día, X-Frame-Options,
+Permissions-Policy, CSP **solo en modo informe**, caché larga solo para ficheros con `?v=` y verificación de versiones en
+`tools/asset-versions.json`), PER-1 parcial (fuentes alojadas en el dominio: 0 peticiones a Google Fonts; fotos de obra 21→9 MB con
+`tools/optimize-images.mjs`; hero responsive 900/1800 px), enlazado interno (bloques «Guías relacionadas» en 19 artículos, 8 servicios y
+16 zonas; enlace a las FAQ en el pie de 59 páginas ES: enlaces entrantes a los artículos pasan de 1–3 a 3–28 y a las FAQ de 1 a 58).
+
+**Decisiones de Christian:** email público se mantiene en `ccfv135@gmail.com`; teléfono oficial SIN decidir (la web usa 623 043 921, la ficha
+de Google 604 42 82 93); sede/área sin preferencia → se aplicó la opción recomendada (veraz con la ficha).
+
+**Correcciones al informe de auditoría:** (1) «595 imágenes con alt vacío» era un falso positivo: 588 son el logotipo decorativo junto al texto
+«The Painters» (alt vacío correcto) y 7 son `<img>` sin src; no hay imágenes de contenido sin alt. Lo que sí mejora es la calidad de los alt de las
+galerías de proyecto («foto 1 de 6»). (2) El `lastmod` real del sitemap no puede ser «variado»: las 273 páginas sin cambios mantienen su fecha.
+(3) El panel `/admin/` es un marcador sin datos ni APIs; Cloudflare Access protege solo el dominio propio, no `*.pages.dev` (revisar cuando
+el panel sea real).
+
+**Verificación:** rastreo propio (`audit-crawl.js`) contra la línea base: títulos largos 33→0, descripciones largas 5→0, sin Open Graph 294→0,
+hreflang 0 errores, JSON-LD sin errores, 0 huérfanas; medición en Chrome real de la vista previa: TTFB 64 ms, LCP 0,19 s (caché caliente),
+CLS 0, 20 peticiones, ≈503 KB incluyendo las fuentes (antes opacas por venir de Google). El CSP en modo informe no marca violaciones en home,
+simulador, presupuesto online ni al abrir el calendario de Cal.com; solo el aviso previo de Chrome por el `action="mailto:"` de los formularios.

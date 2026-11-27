@@ -23,3 +23,13 @@ Lista viva. Cada punto bloquea las tareas indicadas hasta que se resuelva.
 **Regla:** mientras un punto siga aquí, cualquier texto que dependa de él en la
 web usa el placeholder `{{DATO_PENDIENTE:...}}` o `{{FOTO_PENDIENTE:...}}`, nunca
 un dato inventado.
+
+## Añadido el 2026-11-27 (ejecución del plan SEO)
+
+| # | Insumo | Bloquea |
+|---|---|---|
+| 16 | **Teléfono oficial único** (web 623 043 921 · ficha de Google 604 42 82 93). Cambiarlo es un reemplazo global (`grep -r "623 ?043 ?921"`); la ficha de Google y Facebook los cambia Christian o con su permiso | NAP-1 |
+| 17 | Autorización para citar 3 reseñas literales de Google en la web (con enlace a la ficha, sin marcado de valoración) | CRO-3 |
+| 18 | Herramienta de analítica: A) Cloudflare Web Analytics (sin cookies; se activa en el panel de Cloudflare) o B) GA4 con Consent Mode | MED-1 |
+| 19 | Datos legales (razón social, CIF, domicilio) para completar el Aviso Legal que hoy muestra marcadores | LEG-1 |
+| 20 | Purga de caché en Cloudflare si se quiere eliminar ya las copias antiguas de ficheros internos (caducan solas en 4 h) | SEC-1 |
