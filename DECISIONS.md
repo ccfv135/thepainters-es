@@ -989,3 +989,19 @@ el panel sea real).
 hreflang 0 errores, JSON-LD sin errores, 0 huérfanas; medición en Chrome real de la vista previa: TTFB 64 ms, LCP 0,19 s (caché caliente),
 CLS 0, 20 peticiones, ≈503 KB incluyendo las fuentes (antes opacas por venir de Google). El CSP en modo informe no marca violaciones en home,
 simulador, presupuesto online ni al abrir el calendario de Cal.com; solo el aviso previo de Chrome por el `action="mailto:"` de los formularios.
+
+## 2026-11-27 (tarde) — Lote 2 en producción, reseñas de Google y analítica
+
+**Lote 2 desplegado a producción con `bash tools/deploy.sh`** (aprobado por Christian) y verificado en thepainters.es: cabeceras (HSTS 1 día,
+X-Frame-Options, Permissions-Policy, CSP en modo informe), caché larga solo para ficheros versionados, 0 peticiones a Google Fonts, textos de
+sede nuevos, 110 ficheros candidatos de exposición → solo `robots.txt` responde (las copias en caché de Cloudflare ya caducaron).
+
+**CRO-3 (autorizado por Christian):** bloque «Lo que dicen nuestros clientes» con 3 reseñas LITERALES de la ficha de Google (leídas el
+27/11/2026: Daniel L. y Abdul E. en español —este último con «[…]» donde se omite un párrafo—, Danna B. en inglés), nombre y primera inicial,
+«Reseña de Google» y enlace a la ficha. Sin `Review`/`aggregateRating`. En home de los 7 idiomas, 8 páginas de servicio y las 5 zonas piloto.
+Se descartaron las reseñas que nombran a una persona del equipo porque en la ficha aparecen «Juan» y «Santiago» indistintamente. Las cifras
+«5,0 ★ · 10 reseñas» (hero y bloque) son estáticas: actualizarlas cuando cambie el recuento.
+**MED-1 (elegido por Christian: Cloudflare Web Analytics):** lo activa él en Cloudflare (Workers y Pages → thepainters → Métricas → Web Analytics →
+Habilitar; no requiere código si se usa la integración de Pages). El CSP ya admite `static.cloudflareinsights.com` y `cloudflareinsights.com`.
+Recomendado además: URL de la ficha de Google con `?utm_source=google&utm_medium=organic&utm_campaign=gbp`.
+**Teléfono oficial:** Christian no eligió; sigue 623 043 921 en la web y 604 42 82 93 en la ficha. Cambiarlo es un reemplazo global.
