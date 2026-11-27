@@ -10,3 +10,6 @@ Thumbs.db
 
 # Old local backups (kept outside the repo, not part of the site)
 _backups/
+
+# Salida del build de despliegue (tools/build-dist.mjs): se regenera siempre
+dist/

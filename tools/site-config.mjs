@@ -15,7 +15,7 @@ export const ALLOW_DIRS = [
 ];
 export const DENY = [
   "docs", "reports", "db", "config", "content", "deploy_pkg", "services", "tools", "functions",
-  ".git", ".gitignore", ".wrangler", "node_modules", "wrangler.toml", "dist", "_backups",
+  ".git", ".gitignore", ".wrangler", "node_modules", "wrangler.toml", "dist", "_backups", ".htaccess",
 ];
 
 export function classifyRootEntry(name) {
