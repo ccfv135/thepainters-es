@@ -248,11 +248,17 @@ section { padding-block: clamp(4rem, 9vw, 7.5rem); }
 }
 .hero-inner { position: relative; z-index: 2; max-width: 760px; }
 .hero-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
   font-size: clamp(2.6rem, 6.4vw, 4.6rem);
   line-height: 1.02;
   max-width: 16ch;
   margin-bottom: 1.4rem;
 }
+h1.kicker { line-height: inherit; text-wrap: wrap; }
 .hero-title em { font-style: italic; color: var(--accent); font-weight: 500; }
 .hero-sub {
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
