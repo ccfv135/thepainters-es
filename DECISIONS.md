@@ -922,3 +922,33 @@ balanceado (315 `<url>`), 19 tarjetas en `/blog/`, render local sin errores
 de consola. Desplegado con `wrangler pages deploy` y verificado con `curl`
 (200) en las 4 URLs, en `/blog/` y en `/sitemap.xml`. Pendiente: solicitar
 indexación manual en Search Console (cuenta `infothepainters@gmail.com`).
+
+## 2026-11-27 — Auditoría integral (SEO, local, técnica, diseño, conversión) y plan de mejora
+
+Christian pidió una auditoría profunda y profesional del sitio con informe en PDF y un plan en `.md` para
+ejecutar con Claude Code. No se modificó nada del sitio en esta tarea.
+
+**Entregables (fuera del repositorio desplegado, en `Desktop\pag prueba\`):**
+`thepainters-AUDITORIA-2026-11.pdf` (23 páginas), `thepainters-PLAN-SEO-2026.md` (plan por fases con tareas,
+criterios de aceptación, cuestionarios, plantillas y comandos) y la carpeta `thepainters-auditoria-2026-11/`
+(informe HTML fuente, `scripts/audit-crawl.js` reproducible, línea base `crawl-baseline-2026-11-27.json`, capturas).
+
+**Fuentes:** Search Console (6 meses a 25/11/2026), rastreo de las 315 URLs del sitemap, medición en Chrome real
+(LCP 0,52 s · CLS 0,008), cabeceras con `curl`, lectura de solo lectura de la tabla `events` de D1, y Google Maps
+para la ficha propia y los competidores. No se pudo medir: volúmenes de búsqueda (herramientas de pago),
+Core Web Vitals de campo (datos insuficientes) ni PageSpeed Insights (cuota anónima agotada).
+
+**Hallazgos principales (detalle y evidencia en el PDF):** base técnica excelente (9/10) con índice global 5,5/10;
+autoridad casi nula (11 enlaces, 3 dominios); ficha de Google con 10 reseñas frente a 11–85 de los competidores y
+teléfono distinto al de la web; indexadas 284 → 257 con 34 páginas «rastreadas sin indexar» (fichas de zona y de
+proyecto traducidas, finas); 0 etiquetas Open Graph; redirección 302 por idioma en la home; el despliegue
+publica ficheros internos del repositorio (hallazgo X-01, tarea SEC-0/SEC-1 del plan); Aviso Legal con datos
+obligatorios sin completar (X-02). Oportunidades: mercados de expatriados en primera página (SE 6,1 · DE 11,0 ·
+UK 10,5), artículo del IVA como mejor página de contenido, 1,55 mil impresiones en resúmenes de IA.
+
+**Decisiones pendientes de Christian** (lista completa en el Apéndice A del plan): datos legales, teléfono y email
+oficiales, sede y área de servicio, autorización para citar reseñas, cuestionario por obra, herramienta de
+analítica y altas de directorios con cuenta propia.
+
+**Detalle técnico menor:** se añadió la entrada `thepainters-auditoria-preview` (puerto 8097) a
+`Desktop\pag prueba\.claude\launch.json` para previsualizar el informe en local.
