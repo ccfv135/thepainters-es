@@ -1,7 +1,7 @@
 const SUPPORTED = ["es", "en", "fr", "de", "sv"];
 const PATHS = { en: "/en/", fr: "/fr/", de: "/de/", sv: "/sv/" };
 const BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|whatsapp|ahrefs|semrush|mj12bot|lighthouse|pagespeed|google-extended|chatgpt-user|anthropic-ai|claude-user|claude-web|cohere-ai|perplexity|meta-externalagent|diffbot|youbot/i;
-const BLOCKED_PATH_RE = /^\/(wrangler\.toml|db\/|docs\/)/i;
+const BLOCKED_PATH_RE = /^\/(wrangler\.toml|db\/|docs\/|reports\/|config\/|content\/|deploy_pkg\/|services\/|tools\/|\.gitignore|\.wrangler\/|(DECISIONS|PROGRESS|PENDIENTE-CHRISTIAN)\.md|TRANSLATION-[A-Za-z-]+\.md)/i;
 
 function pickLanguage(request) {
   const cookie = request.headers.get("cookie") || "";
