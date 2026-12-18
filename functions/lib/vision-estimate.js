@@ -9,7 +9,17 @@
 // de forma determinista — más peticiones, pero cada una cabe cómodamente en el límite.
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const VISION_MODEL = 'qwen/qwen3.6-27b';
+// Modelo por defecto (dic-2026). Groq retiró qwen/qwen3.6-27b el 14-09-2026 y el presupuestador
+// estuvo tres meses devolviendo la estimación por defecto sin que nadie lo viera. Para cambiar de
+// modelo sin tocar código: variable GROQ_VISION_MODEL en Cloudflare Pages.
+const VISION_MODEL_DEFAULT = 'qwen/qwen3.8-27b';
+function modeloVision(env) { return (env && env.GROQ_VISION_MODEL) || VISION_MODEL_DEFAULT; }
+
+const VALORES = {
+  surface_type: ['yeso_liso', 'gotele', 'ladrillo', 'monocapa', 'madera', 'metal', 'otro'],
+  issues: ['humedad', 'fisuras', 'desconchados', 'moho', 'eflorescencias', 'grasa', 'pintura_previa_oscura'],
+  prep_required: ['alisado', 'sellado', 'imprimacion', 'reparacion_puntual', 'lijado', 'tratamiento_humedad'],
+};
 
 const CLAVES_ESPERADAS = [
   'surface_type', 'condition', 'issues', 'prep_required',
@@ -60,6 +70,14 @@ No midas en píxeles ni des una cifra: es un juicio visual aproximado. Si no hay
 referencia de escala reconocible en la foto, responde null.`;
 }
 
+function cuerpoGroq(env, messages, maxTokens, temperature) {
+  const model = modeloVision(env);
+  const body = { model, max_completion_tokens: maxTokens, temperature, messages, response_format: { type: 'json_object' } };
+  // qwen razona por defecto: sin esto gasta los tokens pensando y el JSON llega vacío o cortado.
+  if (model.startsWith('qwen/')) { body.reasoning_effort = 'none'; body.reasoning_format = 'hidden'; }
+  return body;
+}
+
 async function llamarGroq(env, messages, maxTokens, temperature, reintentos429 = 3) {
   const res = await fetch(GROQ_URL, {
     method: 'POST',
@@ -67,13 +85,7 @@ async function llamarGroq(env, messages, maxTokens, temperature, reintentos429 =
       Authorization: `Bearer ${env.GROQ_API_KEY}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({
-      model: VISION_MODEL,
-      max_tokens: maxTokens,
-      temperature,
-      messages,
-      response_format: { type: 'json_object' },
-    }),
+    body: JSON.stringify(cuerpoGroq(env, messages, maxTokens, temperature)),
   });
 
   if ((res.status === 429 || res.status === 413) && reintentos429 > 0) {
@@ -88,6 +100,8 @@ async function llamarGroq(env, messages, maxTokens, temperature, reintentos429 =
   if (!res.ok) {
     let detail = '';
     try { detail = (await res.text()).slice(0, 500); } catch { /* ignore */ }
+    // Visible con `wrangler pages deployment tail`: un modelo retirado no vuelve a pasar meses sin verse.
+    console.error('[groq] error', res.status, modeloVision(env), detail.slice(0, 300));
     return { ok: false, status: res.status, detail };
   }
   const data = await res.json();
@@ -144,17 +158,20 @@ async function evaluarFoto(env, foto, declaredM2) {
     }
   }
 
-  if (!valido) return estimacionPorDefecto();
+  if (!valido) return { ...estimacionPorDefecto(), fallo: true };
 
+  const lista = (v, permitidos) => (Array.isArray(v) ? v.filter(x => permitidos.includes(x)) : []);
+  const uno = (v, permitidos, defecto) => (permitidos.includes(v) ? v : defecto);
+  const conf = typeof parsed.confidence === 'number' ? Math.min(Math.max(parsed.confidence, 0), 1) : 0.3;
   return {
-    surface_type: parsed.surface_type,
-    condition: parsed.condition,
-    issues: Array.isArray(parsed.issues) ? parsed.issues : [],
-    prep_required: Array.isArray(parsed.prep_required) ? parsed.prep_required : [],
-    access_difficulty: parsed.access_difficulty,
-    furniture_protection: parsed.furniture_protection,
-    estimated_coats: parsed.estimated_coats,
-    confidence: typeof parsed.confidence === 'number' ? parsed.confidence : 0.3,
+    surface_type: uno(parsed.surface_type, VALORES.surface_type, 'otro'),
+    condition: uno(parsed.condition, ORDEN_CONDICION, 'regular'),
+    issues: lista(parsed.issues, VALORES.issues),
+    prep_required: lista(parsed.prep_required, VALORES.prep_required),
+    access_difficulty: uno(parsed.access_difficulty, ORDEN_ACCESO, 'media'),
+    furniture_protection: uno(parsed.furniture_protection, ORDEN_PROTECCION, 'ninguna'),
+    estimated_coats: parsed.estimated_coats === 3 ? 3 : 2,
+    confidence: conf,
     notes_for_estimator: parsed.notes_for_estimator || '',
     area_plausible: parsed.area_plausible ?? null,
   };
@@ -185,7 +202,7 @@ function combinar(evaluaciones) {
     : areaPlausibleVistas.some(v => v === false) ? false : true;
 
   return {
-    surface_type: evaluaciones[0].surface_type,
+    surface_type: (evaluaciones.find(e => e.surface_type !== 'otro') || evaluaciones[0]).surface_type,
     condition: peor(evaluaciones.map(e => e.condition), ORDEN_CONDICION),
     issues: [...issues],
     prep_required: [...prep],
@@ -200,7 +217,7 @@ function combinar(evaluaciones) {
 
 /**
  * @param {object} env
- * @param {Array<{bytes: ArrayBuffer, mime: string}>} fotos - 3 a 6 fotos del proyecto
+ * @param {Array<{bytes: ArrayBuffer, mime: string}>} fotos - 1 a 6 fotos del proyecto
  * @param {number} declaredM2 - m² de pared declarados por el cliente
  */
 export async function evaluarProyecto(env, fotos, declaredM2) {
@@ -211,5 +228,9 @@ export async function evaluarProyecto(env, fotos, declaredM2) {
     evaluaciones.push(await evaluarFoto(env, foto, declaredM2));
   }
 
-  return { ok: true, assessment: combinar(evaluaciones) };
+  // Si el modelo no ha podido leer NINGUNA foto (caída de Groq, modelo retirado…), no lo disfrazamos
+  // de «hay que verlo en persona»: se avisa para que la respuesta al cliente sea honesta y accionable.
+  const utiles = evaluaciones.filter(e => !e.fallo);
+  if (utiles.length === 0) return { ok: false, error: 'vision_failed' };
+  return { ok: true, assessment: combinar(utiles), fotosAnalizadas: utiles.length };
 }

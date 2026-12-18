@@ -8,6 +8,7 @@ export const LANGS = ["en", "fr", "de", "sv", "ru", "uk"];
 export const ALLOW_FILES = [
   "index.html", "404.html", "aviso-legal.html", "privacidad.html", "cookies.html",
   "main.js", "styles.css", "robots.txt", "sitemap.xml", "_redirects", "_headers",
+  "9f7c47e0b0c11d2f7299937027394347.txt", // clave pública de IndexNow
 ];
 export const ALLOW_DIRS = [
   "admin", "assets", "blog", "contacto", "lib", "precios-pintura", "preguntas-frecuentes",
@@ -15,7 +16,7 @@ export const ALLOW_DIRS = [
 ];
 export const DENY = [
   "docs", "reports", "db", "config", "content", "deploy_pkg", "services", "tools", "functions",
-  ".git", ".gitignore", ".wrangler", "node_modules", "wrangler.toml", "dist", "_backups", ".htaccess",
+  ".git", ".gitignore", ".dev.vars", ".wrangler", "node_modules", "wrangler.toml", "dist", "_backups", ".htaccess",
 ];
 
 export function classifyRootEntry(name) {

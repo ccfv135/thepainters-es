@@ -9,6 +9,15 @@ const VALID_TYPES = new Set([
   "simulator_complete",
   "estimator_complete",
   "calcom_click",
+  // dic-2026: embudo de las herramientas con IA y del menú/botón flotante
+  "estimator_step",
+  "estimator_whatsapp",
+  "chat_open",
+  "chat_message",
+  "chat_cta",
+  "dock_open",
+  "dock_click",
+  "menu_open",
 ]);
 
 function getCookie(request, name) {

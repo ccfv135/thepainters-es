@@ -1,11 +1,11 @@
 {
  "/styles.css": {
-  "v": "20261127d",
-  "hash": "52cb6862210d1da4"
+  "v": "20261217c",
+  "hash": "a954e41edee4cc60"
  },
  "/main.js": {
-  "v": "20260804d",
-  "hash": "06e6a9fb8a3ab880"
+  "v": "20261217c",
+  "hash": "5b8cfde4a8d0ffae"
  },
  "/lib/lang-suggest.js": {
   "v": "20261127a",
@@ -16,20 +16,20 @@
   "hash": "d6b5ff8eadff5712"
  },
  "/lib/lazy-load.js": {
-  "v": "20260804a",
-  "hash": "1f45dca172ab9ef4"
+  "v": "20261217b",
+  "hash": "7d7fb7c7cfc680f4"
  },
  "/lib/chat-widget.js": {
-  "v": "20260804a",
-  "hash": "62c3ba888f5875cb"
+  "v": "20261217a",
+  "hash": "7712b44fa681848a"
  },
  "/lib/cal-embed.js": {
   "v": "20260721g",
   "hash": "3d9e1503eb50ff8c"
  },
  "/lib/floating-menu.js": {
-  "v": "20260722a",
-  "hash": "0d1527710ea43387"
+  "v": "20261217b",
+  "hash": "41c18b8a8b1dc72c"
  },
  "/lib/before-after.js": {
   "v": "20260720b",

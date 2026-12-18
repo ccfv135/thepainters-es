@@ -1,4 +1,4 @@
-import palette from "../../config/palette.json";
+import palette from "../../assets/data/palette.json";
 
 const RATE_LIMIT_MAX = 6;
 const RATE_LIMIT_WINDOW_SECONDS = 86400;
@@ -133,7 +133,7 @@ async function handle(context) {
   if (!cvResult.ok) {
     await logEvent(env, {
       sessionToken,
-      type: "estimate_suppressed",
+      type: "simulation_suppressed",
       payload: { photoId, colorId, confidence: cvResult.confidence },
     });
     return new Response(
@@ -175,4 +175,23 @@ async function handle(context) {
     }),
     { status: 200, headers: { "Content-Type": "application/json" } }
   );
+}
+
+// Despertar el servicio de simulación (Render lo duerme tras un rato sin uso). Nunca falla de cara al cliente.
+export async function onRequestGet({ request, env }) {
+  const url = new URL(request.url);
+  let warm = false;
+  if (url.searchParams.get("warm") === "1" && env.CV_SERVICE_URL && /^https?:\/\//.test(env.CV_SERVICE_URL)) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 25000);
+      const res = await fetch(`${env.CV_SERVICE_URL}/health`, { signal: ctrl.signal });
+      clearTimeout(timer);
+      warm = res.ok;
+    } catch (e) { warm = false; }
+  }
+  return new Response(JSON.stringify({ ok: true, warm }), {
+    status: 200,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
 }

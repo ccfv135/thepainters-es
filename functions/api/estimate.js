@@ -1,11 +1,12 @@
 import pricingConfig from '../../config/pricing.json';
-import palette from '../../config/palette.json';
+import palette from '../../assets/data/palette.json';
 import { calcularPresupuesto, derivarSuperficiePared } from '../lib/pricing.js';
 import { evaluarProyecto } from '../lib/vision-estimate.js';
 
-const RATE_LIMIT_MAX = 2;
+const RATE_LIMIT_MAX = 3;
 const RATE_LIMIT_WINDOW_SECONDS = 86400;
-const MIN_PHOTOS = 3;
+// 1 foto basta para una estimación (antes 3: en nov-2026 hubo 10 subidas de foto y solo 2 presupuestos terminados).
+const MIN_PHOTOS = 1;
 const MAX_PHOTOS = 6;
 
 const PROJECT_TYPES = ['interior_home', 'facade', 'community', 'commercial', 'integral', 'other'];
@@ -84,7 +85,7 @@ async function handle({ request, env }) {
   const currentRaw = await env.RATE_LIMIT.get(rlKey);
   const current = currentRaw ? parseInt(currentRaw, 10) : 0;
   if (current >= RATE_LIMIT_MAX) {
-    return jsonResponse({ ok: false, error: 'Has alcanzado el límite de estimaciones de hoy. Inténtalo mañana o contacta directamente.' }, 429);
+    return jsonResponse({ ok: false, code: 'rate_limit', error: 'Has alcanzado el límite de estimaciones de hoy. Inténtalo mañana o contacta directamente.' }, 429);
   }
 
   const fotos = [];
@@ -108,11 +109,15 @@ async function handle({ request, env }) {
     evaluacion = { ok: false };
   }
 
-  await env.RATE_LIMIT.put(rlKey, String(current + 1), { expirationTtl: RATE_LIMIT_WINDOW_SECONDS });
-
   if (!evaluacion.ok) {
-    return jsonResponse({ ok: false, error: 'El presupuestador no está disponible ahora mismo. Inténtalo en unos minutos.' }, 200);
+    // Fallo del análisis (no del cliente): no consume intento y queda registrado para verlo en D1.
+    try {
+      await logEvent(env, { sessionToken, type: 'estimate_failed', payload: { projectType, surfaceM2, reason: evaluacion.error || 'exception', photos: photoIds.length } });
+    } catch { /* el registro nunca rompe la respuesta */ }
+    return jsonResponse({ ok: false, code: 'vision_failed', error: 'El presupuestador no está disponible ahora mismo. Inténtalo en unos minutos.' }, 200);
   }
+
+  await env.RATE_LIMIT.put(rlKey, String(current + 1), { expirationTtl: RATE_LIMIT_WINDOW_SECONDS });
 
   const surfaceType = SURFACE_TYPE_BY_PROJECT[projectType];
   const resultado = calcularPresupuesto(
@@ -152,6 +157,7 @@ async function handle({ request, env }) {
       message: 'Con lo que vemos en las fotos, esto necesita que lo veamos en persona antes de dar cualquier cifra. Te ofrecemos una visita técnica gratuita, sin compromiso.',
       assessment: evaluacion.assessment,
       confidence: evaluacion.assessment.confidence,
+      surfaceM2,
       nextStep: 'book_visit',
     }, 200);
   }
@@ -166,6 +172,7 @@ async function handle({ request, env }) {
     breakdown: resultado.breakdown,
     assessment: evaluacion.assessment,
     assumptions,
+    surfaceM2,
     confidence: evaluacion.assessment.confidence,
     disclaimer: 'Estimación orientativa, no vinculante. El precio final se confirma en la visita técnica gratuita.',
     nextStep: 'book_visit',

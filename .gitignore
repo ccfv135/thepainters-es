@@ -13,3 +13,6 @@ _backups/
 
 # Salida del build de despliegue (tools/build-dist.mjs): se regenera siempre
 dist/
+
+# Secretos locales para wrangler pages dev (nunca se suben)
+.dev.vars
